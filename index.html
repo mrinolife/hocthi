@@ -11,6 +11,17 @@ if (!location.pathname.endsWith('/')) {
   location.replace(location.pathname + '/' + location.search + location.hash);
 }
 </script>
+<script>
+/* Apply the saved light/dark choice before the stylesheet paints anything,
+   so switching theme (or opening on a device whose OS theme differs from
+   the saved choice) never flashes the wrong colors first. */
+(function () {
+  var saved = localStorage.getItem('hocthi.theme.v1');
+  var theme = (saved === 'light' || saved === 'dark') ? saved :
+    ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Học Thi Quốc Tịch</title>
 <meta name="description" content="Ôn thi quốc tịch Mỹ song ngữ Việt - Anh">

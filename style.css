@@ -38,6 +38,26 @@
   }
 }
 
+/* Explicit in-app choice (see the sun/moon toggle in the top bar) always
+   wins over the OS-level prefers-color-scheme guess above, in both
+   directions — so "light" stays light even on a dark-mode phone. */
+:root[data-theme="light"]{
+  --bg:#f7f3ec; --bg-elev:#ffffff;
+  --text:#221d18; --text-dim:#4a3f36;
+  --accent:#b22234; --accent2:#0c3c6e; --gold:#c98a2b; --gold-text:#8a5f1d;
+  --border:#d8cdb8; --good:#2f7d4f; --bad:#b22234;
+  --ink-good:#155c33; --ink-bad:#7a1520; --ink-gold:#5f3d09; --ink-info:#0c3c6e;
+  --shadow:0 1px 2px rgba(30,20,10,.05), 0 6px 18px rgba(30,20,10,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#171310; --bg-elev:#231d18;
+  --text:#f5f0e8; --text-dim:#d3c7b8;
+  --accent:#e0596b; --accent2:#5c9fe0; --gold:#e0b04b; --gold-text:#e0b04b;
+  --border:#4a3f34; --good:#5fbf85; --bad:#e0596b;
+  --ink-good:#8fe6b3; --ink-bad:#ffaeb8; --ink-gold:#ffd98a; --ink-info:#7fb4ea;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.35);
+}
+
 /* Raise the effective base scale substantially: 125% root means 1rem = 20px
    actual (at a 16px browser default), so anything at >=1rem below is
    guaranteed to render at ~20px or larger. */

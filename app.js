@@ -8,6 +8,26 @@
 
   var LS_LANG = 'hocthi.lang.v1';       // 'vi' | 'en' — which language leads on cards
   var LS_PROFILE = 'hocthi.profile.v1'; // { legalName, familyName, ... }
+  var LS_THEME = 'hocthi.theme.v1';     // 'light' | 'dark' — explicit choice overrides OS setting
+
+  // ---------------- theme (light/dark toggle) ----------------
+  function currentTheme() {
+    var saved = localStorage.getItem(LS_THEME);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+
+  function setTheme(theme) {
+    localStorage.setItem(LS_THEME, theme);
+    applyTheme(theme);
+    render();
+  }
+
+  applyTheme(currentTheme());
 
   var STOPWORDS = new Set([
     'the','a','an','of','to','in','on','for','and','or','is','are','was','were',
@@ -297,6 +317,12 @@
       ]);
       right.appendChild(toggle);
     }
+    var theme = currentTheme();
+    right.appendChild(el('button', {
+      class: 'icon-btn',
+      title: theme === 'dark' ? 'Chuyển sang giao diện sáng (Switch to light)' : 'Chuyển sang giao diện tối (Switch to dark)',
+      onclick: function () { setTheme(theme === 'dark' ? 'light' : 'dark'); }
+    }, [theme === 'dark' ? '☀️' : '🌙']));
     right.appendChild(el('button', {
       class: 'icon-btn', title: 'Hồ sơ của tôi', onclick: function () { navigate('#/profile'); }
     }, ['⚙️']));
