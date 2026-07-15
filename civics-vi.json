@@ -1,0 +1,604 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "q_vi": "Luật cao nhất của đất nước là gì?",
+   "a_vi": "Hiến pháp",
+   "hint_vi": "supreme law = luật cao nhất; the Constitution = Hiến pháp"
+  },
+  {
+   "id": 2,
+   "q_vi": "Hiến pháp làm những việc gì?",
+   "a_vi": "Lập ra chính quyền / quy định chính quyền / bảo vệ quyền cơ bản của người dân Mỹ",
+   "hint_vi": "sets up = lập ra; protects rights = bảo vệ quyền lợi"
+  },
+  {
+   "id": 3,
+   "q_vi": "Ý tưởng tự trị (self-government) nằm trong ba chữ đầu tiên của Hiến pháp. Ba chữ đó là gì?",
+   "a_vi": "Chúng ta, Nhân dân (We the People)",
+   "hint_vi": "We the People = Chúng ta, Nhân dân"
+  },
+  {
+   "id": 4,
+   "q_vi": "Tu chính án (amendment) là gì?",
+   "a_vi": "Một sự thay đổi / bổ sung (vào Hiến pháp)",
+   "hint_vi": "amendment = tu chính án, bản sửa đổi/bổ sung"
+  },
+  {
+   "id": 5,
+   "q_vi": "Chúng ta gọi mười tu chính án đầu tiên của Hiến pháp là gì?",
+   "a_vi": "Tuyên ngôn Nhân quyền (Bill of Rights)",
+   "hint_vi": "Bill of Rights = Tuyên ngôn Nhân quyền"
+  },
+  {
+   "id": 6,
+   "q_vi": "Một quyền hay quyền tự do trong Tu chính án thứ Nhất là gì?",
+   "a_vi": "Tự do ngôn luận / tôn giáo / hội họp / báo chí / kiến nghị chính phủ",
+   "hint_vi": "speech=ngôn luận; religion=tôn giáo; assembly=hội họp; press=báo chí; petition=kiến nghị"
+  },
+  {
+   "id": 7,
+   "q_vi": "Hiến pháp có bao nhiêu tu chính án?",
+   "a_vi": "Hai mươi bảy (27)",
+   "hint_vi": "twenty-seven = hai mươi bảy"
+  },
+  {
+   "id": 8,
+   "q_vi": "Tuyên ngôn Độc lập đã làm gì?",
+   "a_vi": "Tuyên bố nền độc lập của chúng ta (khỏi nước Anh)",
+   "hint_vi": "announced/declared independence = tuyên bố độc lập"
+  },
+  {
+   "id": 9,
+   "q_vi": "Hai quyền trong Tuyên ngôn Độc lập là gì?",
+   "a_vi": "Quyền sống, quyền tự do, quyền mưu cầu hạnh phúc",
+   "hint_vi": "life=sự sống; liberty=tự do; pursuit of happiness=mưu cầu hạnh phúc"
+  },
+  {
+   "id": 10,
+   "q_vi": "Tự do tôn giáo là gì?",
+   "a_vi": "Bạn có thể theo bất kỳ tôn giáo nào, hoặc không theo tôn giáo nào",
+   "hint_vi": "freedom of religion = tự do tôn giáo, kể cả quyền không theo đạo"
+  },
+  {
+   "id": 11,
+   "q_vi": "Hệ thống kinh tế của Hoa Kỳ là gì?",
+   "a_vi": "Kinh tế tư bản / kinh tế thị trường",
+   "hint_vi": "capitalist economy = kinh tế tư bản; market economy = kinh tế thị trường"
+  },
+  {
+   "id": 12,
+   "q_vi": "\"Pháp trị\" (rule of law) là gì?",
+   "a_vi": "Mọi người đều phải tuân theo luật pháp",
+   "hint_vi": "rule of law = pháp trị, mọi người trên và dưới đều phải theo luật"
+  },
+  {
+   "id": 13,
+   "q_vi": "Hãy nêu tên một ngành/nhánh của chính quyền.",
+   "a_vi": "Quốc hội (lập pháp) / Tổng thống (hành pháp) / Tòa án (tư pháp)",
+   "hint_vi": "Congress=Quốc hội; President=Tổng thống; the courts=Tòa án"
+  },
+  {
+   "id": 14,
+   "q_vi": "Điều gì ngăn một nhánh của chính quyền trở nên quá quyền lực?",
+   "a_vi": "Kiểm soát và đối trọng (checks and balances) / phân chia quyền lực",
+   "hint_vi": "checks and balances = kiểm soát và đối trọng lẫn nhau"
+  },
+  {
+   "id": 15,
+   "q_vi": "Ai đứng đầu nhánh hành pháp?",
+   "a_vi": "Tổng thống",
+   "hint_vi": "the President = Tổng thống"
+  },
+  {
+   "id": 16,
+   "q_vi": "Ai làm ra luật liên bang?",
+   "a_vi": "Quốc hội (Thượng viện và Hạ viện)",
+   "hint_vi": "Congress = Quốc hội, gồm Senate + House"
+  },
+  {
+   "id": 17,
+   "q_vi": "Hai phần của Quốc hội Hoa Kỳ là gì?",
+   "a_vi": "Thượng viện và Hạ viện",
+   "hint_vi": "the Senate and House = Thượng viện và Hạ viện"
+  },
+  {
+   "id": 18,
+   "q_vi": "Có bao nhiêu Thượng nghị sĩ Hoa Kỳ?",
+   "a_vi": "Một trăm (100)",
+   "hint_vi": "one hundred = một trăm"
+  },
+  {
+   "id": 19,
+   "q_vi": "Chúng ta bầu một Thượng nghị sĩ Hoa Kỳ cho nhiệm kỳ bao nhiêu năm?",
+   "a_vi": "Sáu (6) năm",
+   "hint_vi": "six years = sáu năm, nhiệm kỳ Thượng nghị sĩ"
+  },
+  {
+   "id": 20,
+   "q_vi": "Ai là một trong các Thượng nghị sĩ Hoa Kỳ của tiểu bang bạn hiện nay?",
+   "a_vi": "John Cornyn, Ted Cruz (Texas)",
+   "hint_vi": "đây là câu hỏi động — trả lời theo tiểu bang bạn đang sống"
+  },
+  {
+   "id": 21,
+   "q_vi": "Hạ viện có bao nhiêu thành viên có quyền bỏ phiếu?",
+   "a_vi": "Bốn trăm ba mươi lăm (435)",
+   "hint_vi": "four hundred thirty-five = bốn trăm ba mươi lăm"
+  },
+  {
+   "id": 22,
+   "q_vi": "Chúng ta bầu một Dân biểu Hoa Kỳ cho nhiệm kỳ bao nhiêu năm?",
+   "a_vi": "Hai (2) năm",
+   "hint_vi": "two years = hai năm, nhiệm kỳ Dân biểu"
+  },
+  {
+   "id": 23,
+   "q_vi": "Hãy nêu tên Dân biểu Hoa Kỳ của bạn.",
+   "a_vi": "Tùy theo khu vực bầu cử (congressional district) — kiểm tra ở house.gov",
+   "hint_vi": "câu hỏi động — cần tra cứu theo địa chỉ nhà bạn"
+  },
+  {
+   "id": 24,
+   "q_vi": "Một Thượng nghị sĩ Hoa Kỳ đại diện cho ai?",
+   "a_vi": "Tất cả người dân của tiểu bang đó",
+   "hint_vi": "represents = đại diện cho"
+  },
+  {
+   "id": 25,
+   "q_vi": "Tại sao một số tiểu bang có nhiều Dân biểu hơn các tiểu bang khác?",
+   "a_vi": "Vì dân số của tiểu bang đó (đông hơn)",
+   "hint_vi": "population = dân số"
+  },
+  {
+   "id": 26,
+   "q_vi": "Chúng ta bầu Tổng thống cho nhiệm kỳ bao nhiêu năm?",
+   "a_vi": "Bốn (4) năm",
+   "hint_vi": "four years = bốn năm, nhiệm kỳ Tổng thống"
+  },
+  {
+   "id": 27,
+   "q_vi": "Chúng ta bầu Tổng thống vào tháng nào?",
+   "a_vi": "Tháng Mười Một (November)",
+   "hint_vi": "November = tháng Mười Một"
+  },
+  {
+   "id": 28,
+   "q_vi": "Tên của Tổng thống Hoa Kỳ hiện nay là gì?",
+   "a_vi": "Donald Trump",
+   "hint_vi": "câu hỏi động — luôn cập nhật theo thời gian thực"
+  },
+  {
+   "id": 29,
+   "q_vi": "Tên của Phó Tổng thống Hoa Kỳ hiện nay là gì?",
+   "a_vi": "JD Vance",
+   "hint_vi": "câu hỏi động — luôn cập nhật theo thời gian thực"
+  },
+  {
+   "id": 30,
+   "q_vi": "Nếu Tổng thống không thể tiếp tục làm việc, ai sẽ trở thành Tổng thống?",
+   "a_vi": "Phó Tổng thống",
+   "hint_vi": "the Vice President = Phó Tổng thống"
+  },
+  {
+   "id": 31,
+   "q_vi": "Nếu cả Tổng thống và Phó Tổng thống đều không thể tiếp tục làm việc, ai sẽ trở thành Tổng thống?",
+   "a_vi": "Chủ tịch Hạ viện (Speaker of the House)",
+   "hint_vi": "Speaker of the House = Chủ tịch Hạ viện"
+  },
+  {
+   "id": 32,
+   "q_vi": "Ai là Tổng tư lệnh quân đội?",
+   "a_vi": "Tổng thống",
+   "hint_vi": "Commander in Chief = Tổng tư lệnh"
+  },
+  {
+   "id": 33,
+   "q_vi": "Ai ký các dự luật để trở thành luật?",
+   "a_vi": "Tổng thống",
+   "hint_vi": "signs bills = ký dự luật"
+  },
+  {
+   "id": 34,
+   "q_vi": "Ai phủ quyết (veto) các dự luật?",
+   "a_vi": "Tổng thống",
+   "hint_vi": "vetoes = phủ quyết"
+  },
+  {
+   "id": 35,
+   "q_vi": "Nội các của Tổng thống làm gì?",
+   "a_vi": "Cố vấn cho Tổng thống",
+   "hint_vi": "advises = cố vấn, tư vấn"
+  },
+  {
+   "id": 36,
+   "q_vi": "Hai chức vụ cấp Nội các là gì?",
+   "a_vi": "Bộ trưởng Nông nghiệp, Bộ trưởng Quốc phòng (hoặc bất kỳ Bộ trưởng nào)",
+   "hint_vi": "Secretary of ... = Bộ trưởng Bộ ..."
+  },
+  {
+   "id": 37,
+   "q_vi": "Nhánh tư pháp làm gì?",
+   "a_vi": "Xem xét luật / giải quyết tranh chấp / quyết định luật có vi hiến hay không",
+   "hint_vi": "judicial branch = nhánh tư pháp, xem xét và giải thích luật"
+  },
+  {
+   "id": 38,
+   "q_vi": "Tòa án cao nhất ở Hoa Kỳ là gì?",
+   "a_vi": "Tối cao Pháp viện (Supreme Court)",
+   "hint_vi": "the Supreme Court = Tối cao Pháp viện"
+  },
+  {
+   "id": 39,
+   "q_vi": "Tối cao Pháp viện có bao nhiêu thẩm phán?",
+   "a_vi": "Chín (9)",
+   "hint_vi": "nine justices = chín thẩm phán"
+  },
+  {
+   "id": 40,
+   "q_vi": "Ai là Chánh án Tối cao Pháp viện Hoa Kỳ hiện nay?",
+   "a_vi": "John Roberts",
+   "hint_vi": "Chief Justice = Chánh án; câu hỏi động"
+  },
+  {
+   "id": 41,
+   "q_vi": "Theo Hiến pháp, một số quyền lực thuộc về chính quyền liên bang. Một quyền lực của chính quyền liên bang là gì?",
+   "a_vi": "In tiền / tuyên chiến / lập quân đội / ký hiệp ước",
+   "hint_vi": "print money=in tiền; declare war=tuyên chiến; make treaties=ký hiệp ước"
+  },
+  {
+   "id": 42,
+   "q_vi": "Theo Hiến pháp, một số quyền lực thuộc về các tiểu bang. Một quyền lực của tiểu bang là gì?",
+   "a_vi": "Cung cấp giáo dục / cảnh sát / cứu hỏa / cấp bằng lái xe",
+   "hint_vi": "provide schooling=cung cấp giáo dục; police=cảnh sát; driver's license=bằng lái"
+  },
+  {
+   "id": 43,
+   "q_vi": "Ai là Thống đốc tiểu bang của bạn hiện nay?",
+   "a_vi": "Greg Abbott (Texas)",
+   "hint_vi": "Governor = Thống đốc; câu hỏi động, theo tiểu bang bạn ở"
+  },
+  {
+   "id": 44,
+   "q_vi": "Thủ phủ của tiểu bang bạn là gì?",
+   "a_vi": "Austin (Texas)",
+   "hint_vi": "state capital = thủ phủ tiểu bang; câu hỏi động"
+  },
+  {
+   "id": 45,
+   "q_vi": "Hai đảng chính trị lớn ở Hoa Kỳ là gì?",
+   "a_vi": "Đảng Dân chủ và Đảng Cộng hòa",
+   "hint_vi": "Democratic = Dân chủ; Republican = Cộng hòa"
+  },
+  {
+   "id": 46,
+   "q_vi": "Đảng chính trị của Tổng thống hiện nay là gì?",
+   "a_vi": "Đảng Cộng hòa",
+   "hint_vi": "câu hỏi động — theo Tổng thống đương nhiệm"
+  },
+  {
+   "id": 47,
+   "q_vi": "Tên của Chủ tịch Hạ viện hiện nay là gì?",
+   "a_vi": "Mike Johnson",
+   "hint_vi": "Speaker of the House = Chủ tịch Hạ viện; câu hỏi động"
+  },
+  {
+   "id": 48,
+   "q_vi": "Có bốn tu chính án Hiến pháp về việc ai được bầu cử. Hãy mô tả một trong số đó.",
+   "a_vi": "Công dân từ 18 tuổi trở lên được bầu cử",
+   "hint_vi": "Citizens eighteen and older can vote = công dân 18 tuổi trở lên được bầu"
+  },
+  {
+   "id": 49,
+   "q_vi": "Trách nhiệm nào chỉ dành riêng cho công dân Hoa Kỳ?",
+   "a_vi": "Làm bồi thẩm đoàn (jury) / đi bầu trong cuộc bầu cử liên bang",
+   "hint_vi": "serve on a jury = làm bồi thẩm đoàn; vote = đi bầu"
+  },
+  {
+   "id": 50,
+   "q_vi": "Hãy nêu một quyền chỉ dành cho công dân Hoa Kỳ.",
+   "a_vi": "Bầu cử liên bang / ứng cử chức vụ liên bang",
+   "hint_vi": "vote in a federal election=bầu cử liên bang; run for federal office=ứng cử liên bang"
+  },
+  {
+   "id": 51,
+   "q_vi": "Hai quyền của tất cả mọi người sống ở Hoa Kỳ là gì?",
+   "a_vi": "Tự do ngôn luận / tự do hội họp / tự do tôn giáo / quyền mang vũ khí",
+   "hint_vi": "freedom of speech=tự do ngôn luận; freedom of religion=tự do tôn giáo"
+  },
+  {
+   "id": 52,
+   "q_vi": "Chúng ta thể hiện lòng trung thành với điều gì khi đọc Lời tuyên thệ trung thành (Pledge of Allegiance)?",
+   "a_vi": "Hoa Kỳ / lá cờ",
+   "hint_vi": "the United States=Hoa Kỳ; the flag=lá cờ"
+  },
+  {
+   "id": 53,
+   "q_vi": "Một lời hứa bạn đưa ra khi trở thành công dân Hoa Kỳ là gì?",
+   "a_vi": "Từ bỏ trung thành với các nước khác / bảo vệ Hiến pháp và luật pháp Hoa Kỳ",
+   "hint_vi": "give up loyalty=từ bỏ trung thành; defend the Constitution=bảo vệ Hiến pháp"
+  },
+  {
+   "id": 54,
+   "q_vi": "Công dân phải bao nhiêu tuổi để được bầu Tổng thống?",
+   "a_vi": "Mười tám (18) tuổi trở lên",
+   "hint_vi": "eighteen and older = 18 tuổi trở lên"
+  },
+  {
+   "id": 55,
+   "q_vi": "Hai cách người Mỹ có thể tham gia vào nền dân chủ của họ là gì?",
+   "a_vi": "Đi bầu / tham gia một đảng chính trị / tham gia vận động tranh cử",
+   "hint_vi": "vote=đi bầu; join a political party=tham gia đảng chính trị"
+  },
+  {
+   "id": 56,
+   "q_vi": "Ngày cuối cùng để nộp tờ khai thuế thu nhập liên bang là ngày nào?",
+   "a_vi": "Ngày 15 tháng Tư",
+   "hint_vi": "April 15 = ngày 15 tháng Tư"
+  },
+  {
+   "id": 57,
+   "q_vi": "Tất cả nam giới phải đăng ký Nghĩa vụ Tuyển quân (Selective Service) khi nào?",
+   "a_vi": "Ở tuổi 18 (từ 18 đến 26 tuổi)",
+   "hint_vi": "register for Selective Service = đăng ký nghĩa vụ tuyển quân"
+  },
+  {
+   "id": 58,
+   "q_vi": "Một lý do người thực dân đến Mỹ là gì?",
+   "a_vi": "Tự do / tự do chính trị / tự do tôn giáo / cơ hội kinh tế",
+   "hint_vi": "freedom=tự do; religious freedom=tự do tôn giáo; economic opportunity=cơ hội kinh tế"
+  },
+  {
+   "id": 59,
+   "q_vi": "Ai đã sống ở Mỹ trước khi người châu Âu đến?",
+   "a_vi": "Người da đỏ Mỹ / Người bản địa Mỹ",
+   "hint_vi": "American Indians = người da đỏ Mỹ; Native Americans = người bản địa Mỹ"
+  },
+  {
+   "id": 60,
+   "q_vi": "Nhóm người nào bị đưa đến Mỹ và bán làm nô lệ?",
+   "a_vi": "Người châu Phi",
+   "hint_vi": "Africans = người châu Phi"
+  },
+  {
+   "id": 61,
+   "q_vi": "Tại sao người thực dân chiến đấu chống người Anh?",
+   "a_vi": "Vì thuế cao (đánh thuế mà không có đại diện) / vì họ không có quyền tự trị",
+   "hint_vi": "high taxes=thuế cao; taxation without representation=đánh thuế không đại diện"
+  },
+  {
+   "id": 62,
+   "q_vi": "Ai đã viết Tuyên ngôn Độc lập?",
+   "a_vi": "(Thomas) Jefferson",
+   "hint_vi": "Jefferson là tác giả chính của Tuyên ngôn Độc lập"
+  },
+  {
+   "id": 63,
+   "q_vi": "Tuyên ngôn Độc lập được thông qua khi nào?",
+   "a_vi": "Ngày 4 tháng 7 năm 1776",
+   "hint_vi": "July 4, 1776 = ngày 4 tháng 7 năm 1776"
+  },
+  {
+   "id": 64,
+   "q_vi": "Có 13 tiểu bang nguyên thủy (13 original states). Hãy kể tên ba tiểu bang.",
+   "a_vi": "New Hampshire, Massachusetts, Virginia (hoặc bất kỳ 3 trong 13 tiểu bang đầu tiên)",
+   "hint_vi": "13 original states = 13 tiểu bang đầu tiên lập quốc"
+  },
+  {
+   "id": 65,
+   "q_vi": "Chuyện gì đã xảy ra tại Hội nghị Lập hiến (Constitutional Convention)?",
+   "a_vi": "Hiến pháp đã được viết ra",
+   "hint_vi": "the Constitution was written = Hiến pháp được soạn thảo"
+  },
+  {
+   "id": 66,
+   "q_vi": "Hiến pháp được viết vào năm nào?",
+   "a_vi": "1787",
+   "hint_vi": "1787 = năm soạn thảo Hiến pháp"
+  },
+  {
+   "id": 67,
+   "q_vi": "Các bài Federalist Papers ủng hộ việc thông qua Hiến pháp Hoa Kỳ. Hãy nêu tên một trong các tác giả.",
+   "a_vi": "(James) Madison / (Alexander) Hamilton / (John) Jay / Publius",
+   "hint_vi": "Federalist Papers = loạt bài luận ủng hộ Hiến pháp"
+  },
+  {
+   "id": 68,
+   "q_vi": "Một điều Benjamin Franklin nổi tiếng là gì?",
+   "a_vi": "Nhà ngoại giao Hoa Kỳ / thành viên lớn tuổi nhất tại Hội nghị Lập hiến",
+   "hint_vi": "U.S. diplomat = nhà ngoại giao Hoa Kỳ"
+  },
+  {
+   "id": 69,
+   "q_vi": "Ai là \"Người cha của Đất nước chúng ta\"?",
+   "a_vi": "(George) Washington",
+   "hint_vi": "Father of Our Country = Người cha của Đất nước"
+  },
+  {
+   "id": 70,
+   "q_vi": "Ai là Tổng thống đầu tiên?",
+   "a_vi": "(George) Washington",
+   "hint_vi": "first President = Tổng thống đầu tiên"
+  },
+  {
+   "id": 71,
+   "q_vi": "Hoa Kỳ đã mua lãnh thổ nào từ Pháp vào năm 1803?",
+   "a_vi": "Lãnh thổ Louisiana",
+   "hint_vi": "the Louisiana Territory = lãnh thổ Louisiana"
+  },
+  {
+   "id": 72,
+   "q_vi": "Hãy nêu tên một cuộc chiến Hoa Kỳ đã tham gia trong những năm 1800.",
+   "a_vi": "Chiến tranh năm 1812 / Chiến tranh Mexico-Mỹ / Nội chiến / Chiến tranh Tây Ban Nha-Mỹ",
+   "hint_vi": "the Civil War = Nội chiến"
+  },
+  {
+   "id": 73,
+   "q_vi": "Hãy nêu tên cuộc chiến của Hoa Kỳ giữa miền Bắc và miền Nam.",
+   "a_vi": "Nội chiến (the Civil War)",
+   "hint_vi": "the Civil War = Nội chiến (Bắc-Nam)"
+  },
+  {
+   "id": 74,
+   "q_vi": "Hãy nêu một vấn đề dẫn đến Nội chiến.",
+   "a_vi": "Chế độ nô lệ / lý do kinh tế / quyền của các tiểu bang",
+   "hint_vi": "slavery = chế độ nô lệ"
+  },
+  {
+   "id": 75,
+   "q_vi": "Một điều quan trọng Abraham Lincoln đã làm là gì?",
+   "a_vi": "Giải phóng nô lệ (Tuyên ngôn Giải phóng Nô lệ) / gìn giữ Liên bang",
+   "hint_vi": "freed the slaves = giải phóng nô lệ"
+  },
+  {
+   "id": 76,
+   "q_vi": "Tuyên ngôn Giải phóng Nô lệ (Emancipation Proclamation) đã làm gì?",
+   "a_vi": "Giải phóng nô lệ ở các bang Liên minh miền Nam",
+   "hint_vi": "freed the slaves in the Confederacy = giải phóng nô lệ ở miền Nam"
+  },
+  {
+   "id": 77,
+   "q_vi": "Susan B. Anthony đã làm gì?",
+   "a_vi": "Đấu tranh cho quyền phụ nữ / quyền công dân",
+   "hint_vi": "fought for women's rights = đấu tranh cho quyền phụ nữ"
+  },
+  {
+   "id": 78,
+   "q_vi": "Hãy nêu tên một cuộc chiến Hoa Kỳ đã tham gia trong những năm 1900.",
+   "a_vi": "Thế chiến I / Thế chiến II / Chiến tranh Triều Tiên / Chiến tranh Việt Nam",
+   "hint_vi": "World War I/II = Thế chiến I/II; Vietnam War = Chiến tranh Việt Nam"
+  },
+  {
+   "id": 79,
+   "q_vi": "Ai là Tổng thống trong Thế chiến I?",
+   "a_vi": "(Woodrow) Wilson",
+   "hint_vi": "Wilson là Tổng thống trong Thế chiến I"
+  },
+  {
+   "id": 80,
+   "q_vi": "Ai là Tổng thống trong thời kỳ Đại khủng hoảng và Thế chiến II?",
+   "a_vi": "(Franklin) Roosevelt",
+   "hint_vi": "Roosevelt là Tổng thống thời Đại khủng hoảng và Thế chiến II"
+  },
+  {
+   "id": 81,
+   "q_vi": "Hoa Kỳ đã chiến đấu chống lại ai trong Thế chiến II?",
+   "a_vi": "Nhật Bản, Đức và Ý",
+   "hint_vi": "Japan, Germany, Italy = Nhật, Đức, Ý"
+  },
+  {
+   "id": 82,
+   "q_vi": "Trước khi làm Tổng thống, Eisenhower là một tướng quân. Ông đã tham gia cuộc chiến nào?",
+   "a_vi": "Thế chiến II",
+   "hint_vi": "World War II = Thế chiến II"
+  },
+  {
+   "id": 83,
+   "q_vi": "Trong thời Chiến tranh Lạnh, mối lo ngại chính của Hoa Kỳ là gì?",
+   "a_vi": "Chủ nghĩa Cộng sản (Communism)",
+   "hint_vi": "Communism = chủ nghĩa Cộng sản"
+  },
+  {
+   "id": 84,
+   "q_vi": "Phong trào nào đã cố gắng chấm dứt phân biệt chủng tộc?",
+   "a_vi": "Phong trào Dân quyền (Civil Rights)",
+   "hint_vi": "civil rights movement = phong trào dân quyền"
+  },
+  {
+   "id": 85,
+   "q_vi": "Martin Luther King, Jr. đã làm gì?",
+   "a_vi": "Đấu tranh cho quyền công dân / bình đẳng cho mọi người Mỹ",
+   "hint_vi": "fought for civil rights = đấu tranh cho quyền công dân"
+  },
+  {
+   "id": 86,
+   "q_vi": "Sự kiện lớn nào đã xảy ra vào ngày 11 tháng 9 năm 2001 tại Hoa Kỳ?",
+   "a_vi": "Khủng bố đã tấn công Hoa Kỳ",
+   "hint_vi": "Terrorists attacked the United States = khủng bố tấn công Hoa Kỳ"
+  },
+  {
+   "id": 87,
+   "q_vi": "Hãy nêu tên một bộ tộc người da đỏ Mỹ ở Hoa Kỳ.",
+   "a_vi": "Cherokee / Navajo / Sioux (hoặc bất kỳ bộ tộc nào)",
+   "hint_vi": "American Indian tribe = bộ tộc người da đỏ Mỹ"
+  },
+  {
+   "id": 88,
+   "q_vi": "Hãy nêu tên một trong hai con sông dài nhất Hoa Kỳ.",
+   "a_vi": "Sông Missouri / Sông Mississippi",
+   "hint_vi": "Missouri River, Mississippi River = sông Missouri, Mississippi"
+  },
+  {
+   "id": 89,
+   "q_vi": "Đại dương nào ở Bờ Tây Hoa Kỳ?",
+   "a_vi": "Thái Bình Dương",
+   "hint_vi": "Pacific Ocean = Thái Bình Dương"
+  },
+  {
+   "id": 90,
+   "q_vi": "Đại dương nào ở Bờ Đông Hoa Kỳ?",
+   "a_vi": "Đại Tây Dương",
+   "hint_vi": "Atlantic Ocean = Đại Tây Dương"
+  },
+  {
+   "id": 91,
+   "q_vi": "Hãy nêu tên một lãnh thổ của Hoa Kỳ.",
+   "a_vi": "Puerto Rico / Đảo Guam / Quần đảo Virgin thuộc Mỹ",
+   "hint_vi": "U.S. territory = lãnh thổ Hoa Kỳ"
+  },
+  {
+   "id": 92,
+   "q_vi": "Hãy nêu tên một tiểu bang giáp biên giới Canada.",
+   "a_vi": "Maine / New York / Washington (hoặc bất kỳ bang giáp Canada)",
+   "hint_vi": "borders Canada = giáp biên giới Canada"
+  },
+  {
+   "id": 93,
+   "q_vi": "Hãy nêu tên một tiểu bang giáp biên giới Mexico.",
+   "a_vi": "California / Arizona / New Mexico / Texas",
+   "hint_vi": "borders Mexico = giáp biên giới Mexico"
+  },
+  {
+   "id": 94,
+   "q_vi": "Thủ đô của Hoa Kỳ là gì?",
+   "a_vi": "Washington, D.C.",
+   "hint_vi": "capital of the United States = thủ đô Hoa Kỳ"
+  },
+  {
+   "id": 95,
+   "q_vi": "Tượng Nữ thần Tự do ở đâu?",
+   "a_vi": "Cảng New York / Đảo Liberty (Liberty Island)",
+   "hint_vi": "New York Harbor, Liberty Island = cảng New York, đảo Liberty"
+  },
+  {
+   "id": 96,
+   "q_vi": "Tại sao lá cờ có 13 sọc?",
+   "a_vi": "Vì có 13 thuộc địa nguyên thủy",
+   "hint_vi": "13 original colonies = 13 thuộc địa đầu tiên"
+  },
+  {
+   "id": 97,
+   "q_vi": "Tại sao lá cờ có 50 ngôi sao?",
+   "a_vi": "Vì mỗi ngôi sao đại diện cho một tiểu bang",
+   "hint_vi": "each star represents a state = mỗi sao đại diện một bang"
+  },
+  {
+   "id": 98,
+   "q_vi": "Tên của quốc ca Hoa Kỳ là gì?",
+   "a_vi": "The Star-Spangled Banner",
+   "hint_vi": "national anthem = quốc ca"
+  },
+  {
+   "id": 99,
+   "q_vi": "Chúng ta kỷ niệm Ngày Độc lập vào khi nào?",
+   "a_vi": "Ngày 4 tháng 7",
+   "hint_vi": "July 4 = ngày 4 tháng 7"
+  },
+  {
+   "id": 100,
+   "q_vi": "Hãy nêu tên hai ngày lễ quốc gia của Hoa Kỳ.",
+   "a_vi": "Tết Dương lịch, Ngày Độc lập (hoặc bất kỳ 2 ngày lễ liên bang)",
+   "hint_vi": "national holidays = ngày lễ quốc gia liên bang"
+  }
+ ]
+}

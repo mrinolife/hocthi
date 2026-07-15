@@ -1,0 +1,29 @@
+{
+  "name": "Học Thi Quốc Tịch",
+  "short_name": "Học Thi",
+  "description": "Ôn thi quốc tịch Mỹ song ngữ Việt-Anh",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c3c6e",
+  "theme_color": "#0c3c6e",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

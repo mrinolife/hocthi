@@ -1,0 +1,287 @@
+{
+  "interview": [
+    {
+      "id": "int-01",
+      "type": "yesno",
+      "q": "Have you paid all of your federal, state, and local taxes that you owe?",
+      "q_vi": "Ông/Bà có đóng thuế đầy đủ mỗi năm — thuế liên bang, tiểu bang, và địa phương — không?",
+      "a": "Yes",
+      "hint_vi": "Trả lời: \"Yes, officer.\" Nhớ từ: pay taxes every year = đóng thuế mỗi năm."
+    },
+    {
+      "id": "int-02",
+      "type": "yesno",
+      "q": "Have you ever not filed a required federal, state, or local tax return since becoming a permanent resident?",
+      "q_vi": "Từ khi có thẻ xanh, Ông/Bà có bao giờ không nộp tờ khai thuế (không filed a tax return) khi luật yêu cầu không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" not filed a tax return = không nộp tờ khai thuế."
+    },
+    {
+      "id": "int-03",
+      "type": "yesno",
+      "q": "Do you currently owe any overdue federal, state, or local taxes?",
+      "q_vi": "Ông/Bà có đang nợ (owe) thuế quá hạn (overdue) — liên bang, tiểu bang, hay địa phương — không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" owe = nợ; overdue = quá hạn; taxes = thuế."
+    },
+    {
+      "id": "int-04",
+      "type": "yesno",
+      "q": "Have you ever called yourself a nonresident alien on a federal, state, or local tax return since becoming a permanent resident?",
+      "q_vi": "Ông/Bà có bao giờ khai mình là người ngoại kiều không thường trú (nonresident alien) trên tờ khai thuế sau khi có thẻ xanh không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" nonresident alien = người nước ngoài không cư trú (về thuế)."
+    },
+    {
+      "id": "int-05",
+      "type": "yesno",
+      "q": "Have you ever claimed to be a U.S. citizen?",
+      "q_vi": "Ông/Bà có bao giờ tự nhận (claim) mình là công dân Hoa Kỳ (U.S. citizen) khi chưa phải là công dân không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" claim = tự nhận/khai; U.S. citizen = công dân Mỹ."
+    },
+    {
+      "id": "int-06",
+      "type": "yesno",
+      "q": "Have you ever registered to vote in any federal, state, or local election in the United States while not a U.S. citizen?",
+      "q_vi": "Ông/Bà có bao giờ ghi danh (register) đi bầu cử ở Mỹ khi chưa phải là công dân không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" register = ghi danh/đăng ký."
+    },
+    {
+      "id": "int-07",
+      "type": "yesno",
+      "q": "Have you ever voted in any federal, state, or local election in the United States while not a U.S. citizen?",
+      "q_vi": "Ông/Bà có bao giờ đi bầu ở Mỹ khi chưa phải là công dân không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\""
+    },
+    {
+      "id": "int-08",
+      "type": "yesno",
+      "q": "Have you ever been a member of, or in any way associated with, the Communist Party?",
+      "q_vi": "Ông/Bà có bao giờ là thành viên hay có liên hệ với đảng Cộng sản (communism) không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" communism = chủ nghĩa cộng sản."
+    },
+    {
+      "id": "int-09",
+      "type": "yesno",
+      "q": "Have you ever been a member of, or in any way associated with, a totalitarian party?",
+      "q_vi": "Ông/Bà có bao giờ là thành viên của một đảng độc tài toàn trị (totalitarian) không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" totalitarian = độc tài toàn trị."
+    },
+    {
+      "id": "int-10",
+      "type": "yesno",
+      "q": "Have you ever advocated, directly or indirectly, the overthrow of any government by force or violence?",
+      "q_vi": "Ông/Bà có bao giờ ủng hộ việc lật đổ (overthrow) một chính quyền nào bằng vũ lực không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" overthrow = lật đổ."
+    },
+    {
+      "id": "int-11",
+      "type": "yesno",
+      "q": "Did you ever commit, assist in committing, or attempt to commit sabotage?",
+      "q_vi": "Ông/Bà có bao giờ phá hoại (sabotage) hoặc giúp phá hoại không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" sabotage = phá hoại."
+    },
+    {
+      "id": "int-12",
+      "type": "yesno",
+      "q": "Have you ever caused damage to property or hurt someone on purpose?",
+      "q_vi": "Ông/Bà có bao giờ cố ý gây thiệt hại (damage) tài sản hay làm hại ai không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" damage = thiệt hại/gây hư hại."
+    },
+    {
+      "id": "int-13",
+      "type": "yesno",
+      "q": "Have you ever attempted to gain entry to, or entered, the United States illegally?",
+      "q_vi": "Ông/Bà có bao giờ cố vào Mỹ (gain entry) một cách bất hợp pháp không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" gain entry = vào được (một nơi)."
+    },
+    {
+      "id": "int-14",
+      "type": "yesno",
+      "q": "Have you ever lied to, or avoided, a U.S. government official to gain entry or admission into the United States?",
+      "q_vi": "Ông/Bà có bao giờ né tránh (avoid) hay nói dối viên chức để được vào Mỹ không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" avoid = né tránh, tránh né."
+    },
+    {
+      "id": "int-15",
+      "type": "yesno",
+      "q": "Have you ever been removed, excluded, or deported from the United States?",
+      "q_vi": "Ông/Bà có bao giờ bị trục xuất (removal / deportation) khỏi Mỹ không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" removal / deportation = trục xuất."
+    },
+    {
+      "id": "int-16",
+      "type": "yesno",
+      "q": "Have you ever claimed exemption from military service because of a disability?",
+      "q_vi": "Ông/Bà có bao giờ xin miễn nghĩa vụ quân sự vì lý do khuyết tật (disability) không?",
+      "a": "No",
+      "hint_vi": "Trả lời: \"No, officer.\" disability = khuyết tật."
+    },
+    {
+      "id": "int-17",
+      "type": "yesno",
+      "q": "Do you support the Constitution and form of government of the United States?",
+      "q_vi": "Ông/Bà có ủng hộ Hiến pháp (Constitution) và thể chế chính quyền của Hoa Kỳ không?",
+      "a": "Yes",
+      "hint_vi": "Trả lời: \"Yes, officer.\" do you support the Constitution = có ủng hộ Hiến pháp không."
+    },
+    {
+      "id": "int-18",
+      "type": "yesno",
+      "q": "Do you understand the full Oath of Allegiance to the United States?",
+      "q_vi": "Ông/Bà có hiểu rõ toàn bộ Lời tuyên thệ trung thành (oath of allegiance) không?",
+      "a": "Yes",
+      "hint_vi": "Trả lời: \"Yes, officer.\" oath of allegiance = lời tuyên thệ trung thành."
+    },
+    {
+      "id": "int-19",
+      "type": "yesno",
+      "q": "Are you willing to take the full Oath of Allegiance to the United States?",
+      "q_vi": "Ông/Bà có sẵn lòng tuyên thệ trung thành (oath of allegiance) với Hoa Kỳ không?",
+      "a": "Yes",
+      "hint_vi": "Trả lời: \"Yes, officer.\""
+    },
+    {
+      "id": "int-20",
+      "type": "yesno",
+      "q": "Are you willing to bear arms on behalf of the United States when required by the law?",
+      "q_vi": "Ông/Bà có sẵn lòng cầm súng (bear arms) chiến đấu cho Hoa Kỳ khi luật yêu cầu không?",
+      "a": "Yes",
+      "hint_vi": "Trả lời: \"Yes, officer.\" are you willing to bear arms = có sẵn lòng cầm súng không."
+    },
+    {
+      "id": "int-21",
+      "type": "yesno",
+      "q": "Are you willing to perform noncombatant services in the U.S. Armed Forces when required by the law?",
+      "q_vi": "Ông/Bà có sẵn lòng phục vụ trong quân đội Mỹ ở vị trí không chiến đấu (noncombatant services) khi luật yêu cầu không?",
+      "a": "Yes",
+      "hint_vi": "Trả lời: \"Yes, officer.\" noncombatant services = phục vụ không chiến đấu."
+    },
+    {
+      "id": "int-22",
+      "type": "yesno",
+      "q": "If the law requires it, are you willing to perform work of national importance under civilian direction?",
+      "q_vi": "Nếu luật yêu cầu (if the law requires), Ông/Bà có sẵn lòng làm công việc quan trọng cho quốc gia (work of national importance) dưới sự chỉ đạo dân sự không?",
+      "a": "Yes",
+      "hint_vi": "Trả lời: \"Yes, officer.\" if the law requires = nếu luật yêu cầu; work of national importance = công việc quan trọng cho quốc gia."
+    },
+    {
+      "id": "int-23",
+      "type": "bio",
+      "q": "What is your current legal name?",
+      "q_vi": "Tên hợp pháp đầy đủ (legal name) hiện tại của Ông/Bà là gì?",
+      "a": "{{legalName}}",
+      "hint_vi": "Nói rõ, chậm: họ trước hay theo giấy tờ Mỹ (family name) rồi đến tên (given name). legal name = tên hợp pháp đầy đủ."
+    },
+    {
+      "id": "int-24",
+      "type": "bio",
+      "q": "What is your family name (last name)?",
+      "q_vi": "Họ (family name / last name) của Ông/Bà là gì?",
+      "a": "{{familyName}}",
+      "hint_vi": "family name = họ, viết theo đúng giấy tờ."
+    },
+    {
+      "id": "int-25",
+      "type": "bio",
+      "q": "What is your given name (first name)?",
+      "q_vi": "Tên (given name / first name) của Ông/Bà là gì?",
+      "a": "{{givenName}}",
+      "hint_vi": "given name = tên riêng, không phải họ."
+    },
+    {
+      "id": "int-26",
+      "type": "bio",
+      "q": "What is your country of birth?",
+      "q_vi": "Quốc gia nơi sinh (country of birth) của Ông/Bà là gì?",
+      "a": "{{countryOfBirth}}",
+      "hint_vi": "country of birth = nơi Ông/Bà được sinh ra, không phải nơi lớn lên."
+    },
+    {
+      "id": "int-27",
+      "type": "bio",
+      "q": "What is your country of citizenship?",
+      "q_vi": "Quốc tịch (country of citizenship) hiện tại của Ông/Bà là gì?",
+      "a": "{{countryOfCitizenship}}",
+      "hint_vi": "country of citizenship = quốc gia mà Ông/Bà đang mang quốc tịch."
+    },
+    {
+      "id": "int-28",
+      "type": "bio",
+      "q": "What is your current marital status?",
+      "q_vi": "Tình trạng hôn nhân (marital status) hiện tại của Ông/Bà là gì?",
+      "a": "{{maritalStatus}}",
+      "hint_vi": "marital status = độc thân / đã kết hôn / ly dị / góa, v.v."
+    },
+    {
+      "id": "int-29",
+      "type": "bio",
+      "q": "What is your occupation?",
+      "q_vi": "Nghề nghiệp (your occupation) của Ông/Bà là gì?",
+      "a": "{{occupation}}",
+      "hint_vi": "your occupation = công việc Ông/Bà đang làm."
+    },
+    {
+      "id": "int-30",
+      "type": "bio",
+      "q": "Who is your current employer?",
+      "q_vi": "Chỗ làm hiện tại (current employer) của Ông/Bà là ở đâu?",
+      "a": "{{employer}}",
+      "hint_vi": "current employer = nơi/công ty Ông/Bà đang làm việc."
+    },
+    {
+      "id": "int-31",
+      "type": "bio",
+      "q": "Please list all of your addresses for the last 5 years.",
+      "q_vi": "Xin liệt kê tất cả các địa chỉ Ông/Bà đã ở trong 5 năm qua.",
+      "a": "{{addressHistory}}",
+      "hint_vi": "Nói theo thứ tự thời gian, kèm ngày tháng dọn đến/dọn đi nếu nhớ được."
+    }
+  ],
+  "vocab": [
+    { "id": "voc-01", "type": "vocab", "en": "pay taxes every year", "vi": "đóng thuế mỗi năm" },
+    { "id": "voc-02", "type": "vocab", "en": "oath of allegiance", "vi": "lời tuyên thệ trung thành" },
+    { "id": "voc-03", "type": "vocab", "en": "are you willing to bear arms", "vi": "có sẵn lòng cầm súng (chiến đấu) không" },
+    { "id": "voc-04", "type": "vocab", "en": "noncombatant services", "vi": "phục vụ không chiến đấu" },
+    { "id": "voc-05", "type": "vocab", "en": "if the law requires", "vi": "nếu luật yêu cầu" },
+    { "id": "voc-06", "type": "vocab", "en": "work of national importance", "vi": "công việc quan trọng cho quốc gia" },
+    { "id": "voc-07", "type": "vocab", "en": "do you support the Constitution", "vi": "có ủng hộ Hiến pháp không" },
+    { "id": "voc-08", "type": "vocab", "en": "disability", "vi": "khuyết tật" },
+    { "id": "voc-09", "type": "vocab", "en": "claim", "vi": "tự nhận / khai (là)" },
+    { "id": "voc-10", "type": "vocab", "en": "U.S. citizen", "vi": "công dân Hoa Kỳ" },
+    { "id": "voc-11", "type": "vocab", "en": "register", "vi": "ghi danh / đăng ký" },
+    { "id": "voc-12", "type": "vocab", "en": "nonresident alien", "vi": "người ngoại kiều không thường trú (về thuế)" },
+    { "id": "voc-13", "type": "vocab", "en": "not filed a tax return", "vi": "không nộp tờ khai thuế" },
+    { "id": "voc-14", "type": "vocab", "en": "owe", "vi": "nợ" },
+    { "id": "voc-15", "type": "vocab", "en": "overdue", "vi": "quá hạn" },
+    { "id": "voc-16", "type": "vocab", "en": "taxes", "vi": "thuế" },
+    { "id": "voc-17", "type": "vocab", "en": "removal", "vi": "trục xuất" },
+    { "id": "voc-18", "type": "vocab", "en": "deportation", "vi": "trục xuất (bị đưa về nước)" },
+    { "id": "voc-19", "type": "vocab", "en": "communism", "vi": "chủ nghĩa cộng sản" },
+    { "id": "voc-20", "type": "vocab", "en": "totalitarian", "vi": "độc tài toàn trị" },
+    { "id": "voc-21", "type": "vocab", "en": "overthrow", "vi": "lật đổ" },
+    { "id": "voc-22", "type": "vocab", "en": "damage", "vi": "thiệt hại / gây hư hại" },
+    { "id": "voc-23", "type": "vocab", "en": "sabotage", "vi": "phá hoại" },
+    { "id": "voc-24", "type": "vocab", "en": "gain entry", "vi": "vào được (một nơi)" },
+    { "id": "voc-25", "type": "vocab", "en": "avoid", "vi": "né tránh / tránh né" },
+    { "id": "voc-26", "type": "vocab", "en": "legal name", "vi": "tên hợp pháp (đầy đủ)" },
+    { "id": "voc-27", "type": "vocab", "en": "family name (last name)", "vi": "họ (tên họ)" },
+    { "id": "voc-28", "type": "vocab", "en": "given name (first name)", "vi": "tên (tên riêng)" },
+    { "id": "voc-29", "type": "vocab", "en": "country of birth", "vi": "quốc gia nơi sinh" },
+    { "id": "voc-30", "type": "vocab", "en": "country of citizenship", "vi": "quốc tịch (quốc gia có quốc tịch)" },
+    { "id": "voc-31", "type": "vocab", "en": "marital status", "vi": "tình trạng hôn nhân" },
+    { "id": "voc-32", "type": "vocab", "en": "your occupation", "vi": "nghề nghiệp của Ông/Bà" },
+    { "id": "voc-33", "type": "vocab", "en": "current employer", "vi": "chỗ làm hiện tại" }
+  ]
+}
