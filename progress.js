@@ -22,10 +22,12 @@
     return {
       xp: 0,
       streakDays: 0,
+      bestStreak: 0,
       lastActiveDate: null,
       dailyGoal: { date: today(), count: 0, goal: DEFAULT_DAILY_GOAL },
-      decks: {}, // deckId -> { cardIds: [] }
-      cards: {}  // cardId -> { box, dueAt, reps, lapses }
+      decks: {},   // deckId -> { cardIds: [] }
+      cards: {},   // cardId -> { box, dueAt, reps, lapses }
+      history: {}  // 'YYYY-MM-DD' -> { answered, correct } (kept ~35 days)
     };
   }
 
@@ -39,7 +41,8 @@
       return Object.assign(base, parsed, {
         dailyGoal: Object.assign(base.dailyGoal, parsed.dailyGoal),
         decks: parsed.decks || {},
-        cards: parsed.cards || {}
+        cards: parsed.cards || {},
+        history: parsed.history || {}
       });
     } catch (e) {
       return defaultState();
@@ -58,6 +61,18 @@
 
   function isDue(cardProg, now) {
     return !cardProg || cardProg.dueAt <= now;
+  }
+
+  function bumpHistory(state, correct) {
+    var t = today();
+    var day = state.history[t] || { answered: 0, correct: 0 };
+    day.answered++;
+    if (correct) day.correct++;
+    state.history[t] = day;
+    // prune anything older than ~35 days so the key never grows unbounded
+    Object.keys(state.history).forEach(function (d) {
+      if (daysBetween(d, t) > 35) delete state.history[d];
+    });
   }
 
   var Progress = {
@@ -97,6 +112,7 @@
       prog.dueAt = Date.now() + BOX_INTERVAL_DAYS[prog.box] * DAY_MS;
       state.cards[cardId] = prog;
       state.dailyGoal.count++;
+      bumpHistory(state, !!correct);
 
       save(state);
       return { box: prog.box, xp: state.xp, dailyGoalCount: state.dailyGoal.count };
@@ -123,18 +139,52 @@
       var ids = state.decks[deckId] ? state.decks[deckId].cardIds : [];
       var now = Date.now();
       var mastered = 0, dueToday = 0;
+      var boxCounts = [0, 0, 0, 0]; // leitner box distribution (box 0..3)
       ids.forEach(function (id) {
         var prog = state.cards[id];
+        var box = prog ? prog.box : 0;
+        boxCounts[box]++;
         if (prog && prog.box === 3) mastered++;
         if (isDue(prog, now)) dueToday++;
       });
       return {
         streakDays: state.streakDays,
+        bestStreak: state.bestStreak || state.streakDays,
         xp: state.xp,
         masteredCount: mastered,
         totalCount: ids.length,
-        dueTodayCount: dueToday
+        dueTodayCount: dueToday,
+        boxCounts: boxCounts
       };
+    },
+
+    // Home-dashboard aggregate: goal ring + last-7-days activity + streak/xp.
+    getDashboard: function () {
+      var state = load();
+      ensureDailyGoalFresh(state);
+      var week = [];
+      var t = new Date();
+      for (var i = 6; i >= 0; i--) {
+        var d = new Date(t.getTime() - i * DAY_MS);
+        var key = d.toISOString().slice(0, 10);
+        var day = state.history[key] || { answered: 0, correct: 0 };
+        week.push({ date: key, answered: day.answered, correct: day.correct });
+      }
+      return {
+        xp: state.xp,
+        streakDays: state.streakDays,
+        bestStreak: state.bestStreak || state.streakDays,
+        dailyGoal: { count: state.dailyGoal.count, goal: state.dailyGoal.goal },
+        week: week
+      };
+    },
+
+    setDailyGoal: function (goal) {
+      var state = load();
+      ensureDailyGoalFresh(state);
+      state.dailyGoal.goal = goal;
+      save(state);
+      return goal;
     },
 
     // Call once per session/day. Increments streak on consecutive-day activity,
@@ -149,6 +199,7 @@
       } else {
         state.streakDays = 1;
       }
+      if (state.streakDays > (state.bestStreak || 0)) state.bestStreak = state.streakDays;
       state.lastActiveDate = t;
       ensureDailyGoalFresh(state);
       save(state);

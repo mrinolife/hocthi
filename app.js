@@ -337,13 +337,15 @@
   }
 
   // -------- Home --------
+  var GOAL_STEPS = [10, 20, 30, 50];
+
   function renderHome() {
     app.appendChild(topbar());
 
     var civicsStats = Progress.getStats('civics');
     var interviewStats = Progress.getStats('interview');
     var vocabStats = Progress.getStats('vocab');
-    var globalStats = Progress.getStats('civics'); // xp/streak identical across decks
+    var dash = Progress.getDashboard();
 
     var totalMastered = civicsStats.masteredCount + interviewStats.masteredCount + vocabStats.masteredCount;
     var totalCount = civicsStats.totalCount + interviewStats.totalCount + vocabStats.totalCount;
@@ -353,11 +355,19 @@
       el('p', {}, ['Chúc bạn học vui — mỗi ngày một chút sẽ tới gần hơn với kỳ thi quốc tịch.'])
     ]));
 
-    app.appendChild(el('div', { class: 'stat-strip' }, [
-      statPill(globalStats.streakDays, 'Ngày liên tục'),
-      statPill(globalStats.xp, 'Điểm XP'),
-      statPill(totalMastered + '/' + totalCount, 'Đã thành thạo')
-    ]));
+    // Daily goal ring + streak/xp/mastered pills
+    var dashCard = el('div', { class: 'card dash-card' });
+    dashCard.appendChild(goalRing(dash.dailyGoal.count, dash.dailyGoal.goal));
+    var pills = el('div', { class: 'stat-strip', style: 'flex:1;margin-bottom:0;' }, [
+      statPill('🔥 ' + dash.streakDays, 'Chuỗi ngày', 'Kỷ lục: ' + dash.bestStreak),
+      statPill(dash.xp, 'Điểm XP', null),
+      statPill(totalMastered + '/' + totalCount, 'Đã thành thạo', null)
+    ]);
+    dashCard.appendChild(pills);
+    app.appendChild(dashCard);
+
+    // Last-7-days activity chart
+    app.appendChild(weekChart(dash.week, dash.dailyGoal.goal));
 
     // Review Today queue
     var allIds = allCivicsIds().concat(allInterviewIds(), allVocabIds());
@@ -381,23 +391,93 @@
     app.appendChild(el('footer', { class: 'tiny' }, ['Học Thi — học offline, không gửi dữ liệu ra ngoài.']));
   }
 
-  function statPill(num, label) {
-    return el('div', { class: 'stat-pill' }, [
+  function statPill(num, label, sub) {
+    var kids = [
       el('div', { class: 'num' }, [String(num)]),
       el('div', { class: 'lbl' }, [label])
+    ];
+    if (sub) kids.push(el('div', { class: 'sub' }, [sub]));
+    return el('div', { class: 'stat-pill' }, kids);
+  }
+
+  // SVG progress ring for today's goal; tapping it cycles the goal size.
+  function goalRing(count, goal) {
+    var pct = goal ? Math.min(1, count / goal) : 0;
+    var R = 34, C = 2 * Math.PI * R;
+    var done = count >= goal;
+    var svg =
+      '<svg viewBox="0 0 84 84" width="84" height="84" role="img" aria-label="Mục tiêu hôm nay: ' + count + ' / ' + goal + '">' +
+      '<circle cx="42" cy="42" r="' + R + '" fill="none" stroke="var(--border)" stroke-width="8"/>' +
+      '<circle cx="42" cy="42" r="' + R + '" fill="none" stroke="var(--' + (done ? 'good' : 'accent2') + ')" stroke-width="8" ' +
+      'stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct)).toFixed(1) + '" ' +
+      'transform="rotate(-90 42 42)"/>' +
+      '<text x="42" y="39" text-anchor="middle" class="ring-num">' + (done ? '🎉' : count) + '</text>' +
+      '<text x="42" y="55" text-anchor="middle" class="ring-goal">/' + goal + '</text>' +
+      '</svg>';
+    return el('button', {
+      class: 'goal-ring', html: svg + '<div class="ring-lbl">Hôm nay' + (done ? ' — đạt rồi!' : '') + '</div>',
+      title: 'Bấm để đổi mục tiêu mỗi ngày (10/20/30/50 thẻ)',
+      onclick: function () {
+        var i = GOAL_STEPS.indexOf(goal);
+        Progress.setDailyGoal(GOAL_STEPS[(i + 1) % GOAL_STEPS.length]);
+        render();
+      }
+    });
+  }
+
+  var WEEKDAY_VI = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+  function weekChart(week, goal) {
+    var max = Math.max(goal, 1);
+    week.forEach(function (d) { if (d.answered > max) max = d.answered; });
+    var wrap = el('div', { class: 'card week-card' }, [
+      el('div', { class: 'week-title' }, ['7 ngày qua'])
     ]);
+    var row = el('div', { class: 'week-chart', role: 'img', 'aria-label': 'Số thẻ đã ôn trong 7 ngày qua' });
+    week.forEach(function (d, i) {
+      var h = Math.round(46 * d.answered / max);
+      var isToday = i === week.length - 1;
+      var col = el('div', { class: 'week-col' + (isToday ? ' today' : '') }, [
+        el('div', { class: 'week-val' }, [d.answered ? String(d.answered) : '']),
+        el('div', { class: 'week-bar-track' }, [
+          el('div', {
+            class: 'week-bar' + (d.answered >= goal ? ' goal-hit' : ''),
+            style: 'height:' + Math.max(d.answered ? 4 : 0, h) + 'px;'
+          })
+        ]),
+        el('div', { class: 'week-day' }, [WEEKDAY_VI[new Date(d.date + 'T12:00:00').getDay()]])
+      ]);
+      row.appendChild(col);
+    });
+    wrap.appendChild(row);
+    return wrap;
   }
 
   function deckButton(emoji, titleVi, subtitleEn, stats, onclick) {
-    var pct = stats.totalCount ? Math.round(100 * stats.masteredCount / stats.totalCount) : 0;
     return el('button', { class: 'deck-btn', onclick: onclick }, [
       el('div', { class: 'emoji' }, [emoji]),
       el('div', { style: 'flex:1;' }, [
         el('div', { class: 'title' }, [titleVi]),
-        el('div', { class: 'subtitle' }, [subtitleEn + ' · ' + stats.masteredCount + '/' + stats.totalCount + ' thành thạo']),
-        el('div', { class: 'progress-bar' }, [el('div', { class: 'progress-fill', style: 'width:' + pct + '%;' })])
+        el('div', { class: 'subtitle' }, [subtitleEn + ' · ' + stats.masteredCount + '/' + stats.totalCount + ' thành thạo' +
+          (stats.dueTodayCount ? ' · ' + stats.dueTodayCount + ' cần ôn' : '')]),
+        boxBar(stats)
       ])
     ]);
+  }
+
+  // Stacked Leitner-box distribution: new → learning → good → mastered.
+  function boxBar(stats) {
+    var total = stats.totalCount || 1;
+    var bar = el('div', {
+      class: 'progress-bar box-bar',
+      title: 'Mới: ' + stats.boxCounts[0] + ' · Đang học: ' + stats.boxCounts[1] + ' · Khá: ' + stats.boxCounts[2] + ' · Thành thạo: ' + stats.boxCounts[3]
+    });
+    var classes = ['seg-new', 'seg-learn', 'seg-good', 'seg-master'];
+    stats.boxCounts.forEach(function (n, i) {
+      if (!n) return;
+      bar.appendChild(el('div', { class: 'box-seg ' + classes[i], style: 'width:' + (100 * n / total) + '%;' }));
+    });
+    return bar;
   }
 
   // -------- Civics section picker --------

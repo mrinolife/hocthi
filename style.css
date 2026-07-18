@@ -262,3 +262,39 @@ states) clear AAA (7:1). The four that land at AA (6.02, 6.32, 5.62, 5.11,
 desaturating the color past recognizability as "green/red/gold/Americana
 accent" — they still comfortably clear the 4.5:1 floor with margin.
 */
+
+/* ---------- progress dashboard (goal ring + week chart + box bars) ---------- */
+.dash-card{display:flex; align-items:center; gap:14px; padding:14px;}
+.goal-ring{
+  background:none; border:none; cursor:pointer; padding:4px; flex-shrink:0;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  border-radius:16px;
+}
+.goal-ring:active{transform:scale(.97);}
+.goal-ring .ring-num{font-size:22px; font-weight:800; fill:var(--text); font-family:inherit;}
+.goal-ring .ring-goal{font-size:12px; font-weight:700; fill:var(--text-dim); font-family:inherit;}
+.goal-ring .ring-lbl{font-size:.85rem; font-weight:700; color:var(--text-dim);}
+.dash-card .stat-strip{margin-bottom:0;}
+.dash-card .stat-pill{padding:10px 6px; box-shadow:none;}
+.dash-card .stat-pill .num{font-size:1.35rem;}
+.dash-card .stat-pill .lbl{font-size:.85rem;}
+.stat-pill .sub{font-size:.78rem; color:var(--gold-text); margin-top:2px; font-weight:700;}
+
+.week-card{padding:14px 16px 10px;}
+.week-title{font-size:1rem; font-weight:800; color:var(--text-dim); margin-bottom:8px;}
+.week-chart{display:flex; gap:8px; align-items:flex-end;}
+.week-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;}
+.week-val{font-size:.78rem; font-weight:700; color:var(--text-dim); min-height:1em; line-height:1;}
+.week-bar-track{height:46px; width:100%; max-width:34px; display:flex; align-items:flex-end; justify-content:center;}
+.week-bar{width:100%; border-radius:5px 5px 2px 2px; background:var(--accent2); opacity:.55;}
+.week-bar.goal-hit{background:var(--good); opacity:.9;}
+.week-col.today .week-bar{opacity:1;}
+.week-col.today .week-day{color:var(--accent); font-weight:800;}
+.week-day{font-size:.8rem; font-weight:700; color:var(--text-dim);}
+
+.box-bar{display:flex;}
+.box-seg{height:100%;}
+.box-seg.seg-new{background:var(--border);}
+.box-seg.seg-learn{background:var(--gold);}
+.box-seg.seg-good{background:var(--accent2);}
+.box-seg.seg-master{background:var(--good);}
