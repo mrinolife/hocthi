@@ -2,26 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<script>
-/* If this page loads at a path missing its trailing slash (e.g. mounted
-   under a host/subpath without one), every relative asset below would
-   resolve one directory too high and 404. Fix the URL before the browser
-   requests a single manifest/icon/stylesheet/script. */
-if (!location.pathname.endsWith('/')) {
-  location.replace(location.pathname + '/' + location.search + location.hash);
-}
-</script>
-<script>
-/* Apply the saved light/dark choice before the stylesheet paints anything,
-   so switching theme (or opening on a device whose OS theme differs from
-   the saved choice) never flashes the wrong colors first. */
-(function () {
-  var saved = localStorage.getItem('hocthi.theme.v1');
-  var theme = (saved === 'light' || saved === 'dark') ? saved :
-    ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
-  document.documentElement.setAttribute('data-theme', theme);
-})();
-</script>
+<!-- boot.js fixes a missing trailing slash, pre-paints the saved theme, and
+     registers the service worker. External file because CSP blocks inline. -->
+<script src="boot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Học Thi Quốc Tịch</title>
 <meta name="description" content="Ôn thi quốc tịch Mỹ song ngữ Việt - Anh">
@@ -39,12 +22,5 @@ if (!location.pathname.endsWith('/')) {
 
 <script src="progress.js"></script>
 <script src="app.js"></script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  });
-}
-</script>
 </body>
 </html>

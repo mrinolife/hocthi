@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "note": "Reading and Writing practice for the naturalization English test. Every sentence is composed ONLY of words on the official USCIS Reading Vocabulary List and Writing Vocabulary List for the naturalization test (M-715 / M-716). Reading = the applicant reads one question aloud; Writing = the officer dictates one sentence and the applicant writes it. Real test: 3 tries each, pass 1.",
+    "asOf": "2026-07"
+  },
+  "reading": [
+    { "id": "rd-01", "sentence": "Who was the first President?", "vi": "Ai là Tổng thống đầu tiên?" },
+    { "id": "rd-02", "sentence": "What is the capital of the United States?", "vi": "Thủ đô của Hoa Kỳ là gì?" },
+    { "id": "rd-03", "sentence": "Who is the Father of Our Country?", "vi": "Ai là Cha Đẻ của Đất Nước chúng ta?" },
+    { "id": "rd-04", "sentence": "When is Independence Day?", "vi": "Lễ Độc Lập là khi nào?" },
+    { "id": "rd-05", "sentence": "What are the colors of the American flag?", "vi": "Lá cờ Mỹ có những màu gì?" },
+    { "id": "rd-06", "sentence": "Where does the President live?", "vi": "Tổng thống sống ở đâu?" },
+    { "id": "rd-07", "sentence": "Who elects Congress?", "vi": "Ai bầu ra Quốc hội?" },
+    { "id": "rd-08", "sentence": "When do we vote for President?", "vi": "Chúng ta bầu Tổng thống khi nào?" },
+    { "id": "rd-09", "sentence": "What is the largest state?", "vi": "Tiểu bang lớn nhất là gì?" },
+    { "id": "rd-10", "sentence": "Who lives in the White House?", "vi": "Ai sống trong Nhà Trắng?" },
+    { "id": "rd-11", "sentence": "Why do people come to America?", "vi": "Tại sao người ta đến nước Mỹ?" },
+    { "id": "rd-12", "sentence": "How many Senators do we have?", "vi": "Chúng ta có bao nhiêu Thượng nghị sĩ?" },
+    { "id": "rd-13", "sentence": "Name one right in the Bill of Rights.", "vi": "Kể tên một quyền trong Tuyên ngôn Nhân quyền." },
+    { "id": "rd-14", "sentence": "When is Thanksgiving?", "vi": "Lễ Tạ Ơn là khi nào?" },
+    { "id": "rd-15", "sentence": "Who can vote?", "vi": "Ai có thể đi bầu?" },
+    { "id": "rd-16", "sentence": "What do we pay to the government?", "vi": "Chúng ta trả gì cho chính phủ?" },
+    { "id": "rd-17", "sentence": "What country is north of the United States?", "vi": "Nước nào ở phía bắc Hoa Kỳ?" },
+    { "id": "rd-18", "sentence": "When is Presidents' Day?", "vi": "Ngày Tổng Thống là khi nào?" },
+    { "id": "rd-19", "sentence": "What city has the most people?", "vi": "Thành phố nào có nhiều người nhất?" },
+    { "id": "rd-20", "sentence": "When is Memorial Day?", "vi": "Lễ Chiến Sĩ Trận Vong là khi nào?" }
+  ],
+  "writing": [
+    { "id": "wr-01", "sentence": "Washington was the first President.", "alt": [], "vi": "Washington là Tổng thống đầu tiên." },
+    { "id": "wr-02", "sentence": "The capital of the United States is Washington, D.C.", "alt": ["The capital of the United States is Washington DC"], "vi": "Thủ đô của Hoa Kỳ là Washington, D.C." },
+    { "id": "wr-03", "sentence": "Washington is the Father of Our Country.", "alt": [], "vi": "Washington là Cha Đẻ của Đất Nước chúng ta." },
+    { "id": "wr-04", "sentence": "Independence Day is in July.", "alt": [], "vi": "Lễ Độc Lập vào tháng Bảy." },
+    { "id": "wr-05", "sentence": "The flag is red, white, and blue.", "alt": ["The flag is red white and blue"], "vi": "Lá cờ màu đỏ, trắng, và xanh." },
+    { "id": "wr-06", "sentence": "The President lives in the White House.", "alt": [], "vi": "Tổng thống sống trong Nhà Trắng." },
+    { "id": "wr-07", "sentence": "We elect Congress.", "alt": [], "vi": "Chúng ta bầu ra Quốc hội." },
+    { "id": "wr-08", "sentence": "We vote for President in November.", "alt": [], "vi": "Chúng ta bầu Tổng thống vào tháng Mười Một." },
+    { "id": "wr-09", "sentence": "Alaska is the largest state.", "alt": [], "vi": "Alaska là tiểu bang lớn nhất." },
+    { "id": "wr-10", "sentence": "Citizens can vote.", "alt": [], "vi": "Công dân có thể đi bầu." },
+    { "id": "wr-11", "sentence": "Memorial Day is in May.", "alt": [], "vi": "Lễ Chiến Sĩ Trận Vong vào tháng Năm." },
+    { "id": "wr-12", "sentence": "People want to be free.", "alt": [], "vi": "Người ta muốn được tự do." },
+    { "id": "wr-13", "sentence": "We have one hundred Senators.", "alt": ["We have 100 Senators"], "vi": "Chúng ta có một trăm Thượng nghị sĩ." },
+    { "id": "wr-14", "sentence": "People have the right to vote.", "alt": [], "vi": "Người dân có quyền đi bầu." },
+    { "id": "wr-15", "sentence": "Thanksgiving is in November.", "alt": [], "vi": "Lễ Tạ Ơn vào tháng Mười Một." },
+    { "id": "wr-16", "sentence": "Congress meets in Washington, D.C.", "alt": ["Congress meets in Washington DC"], "vi": "Quốc hội họp ở Washington, D.C." },
+    { "id": "wr-17", "sentence": "We pay taxes.", "alt": [], "vi": "Chúng ta đóng thuế." },
+    { "id": "wr-18", "sentence": "Canada is north of the United States.", "alt": [], "vi": "Canada ở phía bắc Hoa Kỳ." },
+    { "id": "wr-19", "sentence": "Presidents' Day is in February.", "alt": ["Presidents Day is in February"], "vi": "Ngày Tổng Thống vào tháng Hai." },
+    { "id": "wr-20", "sentence": "New York City has the most people.", "alt": [], "vi": "New York City có nhiều người nhất." }
+  ]
+}

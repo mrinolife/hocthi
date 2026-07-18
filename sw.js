@@ -3,8 +3,8 @@
    refetches in the background so the next open gets updates. No version
    bumps or reinstalls needed when files change on the server. */
 const CACHE = "hocthi-v1";
-const ASSETS = ["./", "index.html", "style.css", "app.js", "progress.js",
-                "civics-en.json", "civics-vi.json", "n400.json",
+const ASSETS = ["./", "index.html", "style.css", "boot.js", "app.js", "progress.js",
+                "civics-en.json", "civics-vi.json", "n400.json", "readwrite.json",
                 "manifest.webmanifest",
                 "icon-180.png", "icon-512.png", "icon-512-maskable.png"];
 self.addEventListener("install", e => {

@@ -42,6 +42,7 @@
     civics: null,        // civics-en.json
     civicsVi: null,       // civics-vi.json -> map by id
     n400: null,           // n400.json
+    readwrite: null,      // readwrite.json — reading/writing test practice
     profile: loadProfile(),
     route: '#/'
   };
@@ -69,10 +70,27 @@
   function civicsCardId(q) { return 'civics:' + q.id; }
   function interviewCardId(item) { return 'interview:' + item.id; }
   function vocabCardId(item) { return 'vocab:' + item.id; }
+  function readingCardId(item) { return 'reading:' + item.id; }
+  function writingCardId(item) { return 'writing:' + item.id; }
 
   function allCivicsIds() { return state.civics.questions.map(civicsCardId); }
   function allInterviewIds() { return state.n400.interview.map(interviewCardId); }
   function allVocabIds() { return state.n400.vocab.map(vocabCardId); }
+  function allReadingIds() { return state.readwrite.reading.map(readingCardId); }
+  function allWritingIds() { return state.readwrite.writing.map(writingCardId); }
+
+  // The 20 USCIS-designated civics questions (asterisked on the official 2008
+  // list) that a 65-year-old with 20+ years as a permanent resident studies.
+  var SENIOR_65_20_IDS = [6, 11, 13, 17, 20, 27, 28, 44, 45, 49, 54, 56, 70, 75, 78, 85, 94, 95, 97, 99];
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
 
   function civicsViById(id) {
     if (!state.civicsVi) return null;
@@ -263,15 +281,19 @@
     Promise.all([
       loadJSON('civics-en.json'),
       loadJSON('civics-vi.json'),
-      loadJSON('n400.json')
+      loadJSON('n400.json'),
+      loadJSON('readwrite.json')
     ]).then(function (results) {
       state.civics = results[0];
       state.civicsVi = results[1];
       state.n400 = results[2];
+      state.readwrite = results[3];
 
       Progress.init('civics', allCivicsIds());
       Progress.init('interview', allInterviewIds().concat()); // yesno + bio share one deck
       Progress.init('vocab', allVocabIds());
+      Progress.init('reading', allReadingIds());
+      Progress.init('writing', allWritingIds());
       Progress.bumpStreakIfNewDay();
 
       render();
@@ -295,7 +317,10 @@
     if (hash.indexOf('#/civics/quiz/') === 0) return renderQuiz('civics', hash.slice('#/civics/quiz/'.length));
     if (hash === '#/interview/quiz') return renderQuiz('interview');
     if (hash === '#/vocab/quiz') return renderQuiz('vocab');
+    if (hash === '#/reading/quiz') return renderQuiz('reading');
+    if (hash === '#/writing/quiz') return renderQuiz('writing');
     if (hash === '#/review/quiz') return renderQuiz('review');
+    if (hash === '#/mock') return renderMock();
     renderHome();
   }
 
@@ -345,10 +370,14 @@
     var civicsStats = Progress.getStats('civics');
     var interviewStats = Progress.getStats('interview');
     var vocabStats = Progress.getStats('vocab');
+    var readingStats = Progress.getStats('reading');
+    var writingStats = Progress.getStats('writing');
     var dash = Progress.getDashboard();
 
-    var totalMastered = civicsStats.masteredCount + interviewStats.masteredCount + vocabStats.masteredCount;
-    var totalCount = civicsStats.totalCount + interviewStats.totalCount + vocabStats.totalCount;
+    var totalMastered = civicsStats.masteredCount + interviewStats.masteredCount + vocabStats.masteredCount +
+      readingStats.masteredCount + writingStats.masteredCount;
+    var totalCount = civicsStats.totalCount + interviewStats.totalCount + vocabStats.totalCount +
+      readingStats.totalCount + writingStats.totalCount;
 
     app.appendChild(el('div', { class: 'card' }, [
       el('h2', {}, ['Xin chào! 👋']),
@@ -370,7 +399,7 @@
     app.appendChild(weekChart(dash.week, dash.dailyGoal.goal));
 
     // Review Today queue
-    var allIds = allCivicsIds().concat(allInterviewIds(), allVocabIds());
+    var allIds = allCivicsIds().concat(allInterviewIds(), allVocabIds(), allReadingIds(), allWritingIds());
     var due = Progress.getDueQueue(null, allIds, 20);
     app.appendChild(el('div', { class: 'section-title' }, ['Ôn Tập Hôm Nay']));
     if (due.length === 0) {
@@ -385,7 +414,18 @@
     app.appendChild(el('div', { class: 'deck-grid' }, [
       deckButton('🏛️', '100 Câu Hỏi Công Dân', '100 civics questions', civicsStats, function () { navigate('#/civics'); }),
       deckButton('🎙️', 'Phỏng Vấn N-400', 'Interview yes/no + bio questions', interviewStats, function () { navigate('#/interview/quiz'); }),
-      deckButton('📚', 'Từ Vựng', 'N-400 vocabulary flashcards', vocabStats, function () { navigate('#/vocab/quiz'); })
+      deckButton('📚', 'Từ Vựng', 'N-400 vocabulary flashcards', vocabStats, function () { navigate('#/vocab/quiz'); }),
+      deckButton('📖', 'Tập Đọc (Reading)', 'Read the test sentence aloud', readingStats, function () { navigate('#/reading/quiz'); }),
+      deckButton('✍️', 'Tập Viết (Writing)', 'Listen and write the sentence', writingStats, function () { navigate('#/writing/quiz'); })
+    ]));
+
+    app.appendChild(el('div', { class: 'section-title' }, ['Thi Thử']));
+    app.appendChild(el('button', { class: 'deck-btn mock-btn', onclick: function () { navigate('#/mock'); } }, [
+      el('div', { class: 'emoji' }, ['🧑‍⚖️']),
+      el('div', { style: 'flex:1;' }, [
+        el('div', { class: 'title' }, ['Phỏng Vấn Thử (Mock Interview)']),
+        el('div', { class: 'subtitle' }, ['Mô phỏng buổi phỏng vấn thật · có chế độ 65/20 cho người cao niên'])
+      ])
     ]));
 
     app.appendChild(el('footer', { class: 'tiny' }, ['Học Thi — học offline, không gửi dữ liệu ra ngoài.']));
@@ -600,15 +640,62 @@
     });
   }
 
+  function buildReadingCards() {
+    return state.readwrite.reading.map(function (item) {
+      return {
+        id: readingCardId(item),
+        kind: 'reading',
+        topic: 'Tập Đọc (Reading)',
+        q_en: item.sentence,
+        q_vi: null,
+        hint_vi: 'Đọc to câu này bằng tiếng Anh. Nghĩa: ' + item.vi,
+        accepted: [item.sentence],
+        micGradable: true
+      };
+    });
+  }
+
+  function buildWritingCards() {
+    return state.readwrite.writing.map(function (item) {
+      return {
+        id: writingCardId(item),
+        kind: 'writing',
+        topic: 'Tập Viết (Writing)',
+        q_en: item.sentence,          // hidden until revealed — dictation
+        q_vi: null,
+        hint_vi: null,
+        vi: item.vi,
+        accepted: [item.sentence].concat(item.alt || []),
+        micGradable: false
+      };
+    });
+  }
+
+  // Dictation grading: punctuation/case-insensitive, forgiving on tiny slips.
+  function gradeWritten(typed, acceptedList) {
+    var best = { verdict: 'wrong', best: acceptedList[0] || '', score: 0 };
+    acceptedList.forEach(function (accepted) {
+      var sim = normalize(typed) === normalize(accepted) ? 1 : similarity(typed, accepted);
+      var verdict = sim >= 0.92 ? 'correct' : (sim >= 0.7 ? 'partial' : 'wrong');
+      var rank = { correct: 2, partial: 1, wrong: 0 };
+      if (rank[verdict] > rank[best.verdict] || (rank[verdict] === rank[best.verdict] && sim > best.score)) {
+        best = { verdict: verdict, best: accepted, score: sim };
+      }
+    });
+    return best;
+  }
+
   function cardsForDeck(deck, param) {
     if (deck === 'civics') return buildCivicsCards(param);
     if (deck === 'interview') return buildInterviewCards();
     if (deck === 'vocab') return buildVocabCards();
+    if (deck === 'reading') return buildReadingCards();
+    if (deck === 'writing') return buildWritingCards();
     if (deck === 'review') {
-      var allCards = buildCivicsCards('all').concat(buildInterviewCards(), buildVocabCards());
+      var allCards = buildCivicsCards('all').concat(buildInterviewCards(), buildVocabCards(), buildReadingCards(), buildWritingCards());
       var byId = {};
       allCards.forEach(function (c) { byId[c.id] = c; });
-      var allIds = allCivicsIds().concat(allInterviewIds(), allVocabIds());
+      var allIds = allCivicsIds().concat(allInterviewIds(), allVocabIds(), allReadingIds(), allWritingIds());
       var due = Progress.getDueQueue(null, allIds, 20);
       return due.map(function (id) { return byId[id]; }).filter(Boolean);
     }
@@ -635,6 +722,7 @@
     var revealed = false;
     var lastFeedback = null;
     var listening = false;
+    var typedDraft = '';
 
     function currentCard() { return cards[idx]; }
 
@@ -643,6 +731,7 @@
       revealed = false;
       lastFeedback = null;
       listening = false;
+      typedDraft = '';
       if (idx >= cards.length) { renderDone(); return; }
       draw();
     }
@@ -692,10 +781,19 @@
       var c = currentCard();
       var showVi = state.lang === 'vi';
 
+      var isDictation = c.kind === 'writing';
       var cardChildren = [
         el('div', { class: 'topic-tag' }, [c.topic || '']),
-        el('div', { class: 'qtext' }, [c.q_en])
+        isDictation && !revealed
+          ? el('div', { class: 'qtext' }, ['✍️ Nghe câu rồi viết lại bằng tiếng Anh.'])
+          : el('div', { class: 'qtext' }, [c.q_en])
       ];
+      if (isDictation && !revealed && showVi) {
+        cardChildren.push(el('div', { class: 'hint-vi' }, ['Bấm 🔊 để nghe (nghe được nhiều lần), gõ câu vào ô bên dưới, rồi bấm Kiểm tra.']));
+      }
+      if (isDictation && revealed && c.vi && showVi) {
+        cardChildren.push(el('div', { class: 'hint-vi' }, ['Nghĩa: ' + c.vi]));
+      }
       if (showVi && c.q_vi) cardChildren.push(el('div', { class: 'qtext-vi' }, [c.q_vi]));
       if (showVi && c.hint_vi) cardChildren.push(el('div', { class: 'hint-vi' }, [c.hint_vi]));
       if (c.dynamicNote && showVi) cardChildren.push(el('div', { class: 'dynamic-note' }, [c.dynamicNote]));
@@ -732,14 +830,34 @@
       app.appendChild(controls);
 
       if (!revealed) {
-        app.appendChild(el('button', { class: 'btn btn-outline btn-block', onclick: function () { revealed = true; draw(); } }, ['Xem đáp án (Show answer)']));
+        if (isDictation) {
+          var input = el('textarea', {
+            class: 'write-input', rows: '2', autocapitalize: 'sentences', autocomplete: 'off', spellcheck: 'false',
+            placeholder: 'Viết câu bạn nghe được ở đây... (Write the sentence here)',
+            oninput: function (e) { typedDraft = e.target.value; }
+          });
+          input.value = typedDraft;
+          app.appendChild(input);
+          app.appendChild(el('button', {
+            class: 'btn btn-primary btn-block', onclick: function () {
+              var result = gradeWritten(typedDraft || '', c.accepted);
+              lastFeedback = { verdict: result.verdict, transcript: typedDraft || '(chưa viết gì / empty)', best: result.best };
+              revealed = true;
+              draw();
+            }
+          }, ['Kiểm tra (Check)']));
+          app.appendChild(el('button', { class: 'btn btn-ghost btn-block', onclick: function () { revealed = true; draw(); } }, ['Xem đáp án (Show answer)']));
+        } else {
+          app.appendChild(el('button', { class: 'btn btn-outline btn-block', onclick: function () { revealed = true; draw(); } }, ['Xem đáp án (Show answer)']));
+        }
       } else {
         var answerBox = el('div', { class: 'answer-box' });
         if (c.kind === 'bio') {
           answerBox.appendChild(el('div', { class: 'ans-en' }, [c.bioAnswer || '(chưa điền / not filled in)']));
+        } else if (c.kind === 'writing' || c.kind === 'reading') {
+          answerBox.appendChild(el('div', { class: 'ans-en' }, [c.accepted[0]]));
         } else {
           answerBox.appendChild(el('div', { class: 'ans-en' }, [c.accepted.join('  ·  ')]));
-          var vi = civicsViById ? null : null;
         }
         if (c.kind === 'civics') {
           var viEntry = civicsViById(c.id.split(':')[1]);
@@ -766,6 +884,355 @@
         ]);
         app.appendChild(gradeRow);
       }
+    }
+
+    draw();
+  }
+
+  // -------- Mock Interview (Phỏng Vấn Thử) --------
+  // Simulates the real naturalization interview flow:
+  //   greeting/oath → N-400 questions → civics (up to 10, pass at 6)
+  //   → reading (3 tries, pass 1) → writing (3 tries, pass 1) → results.
+  // 65/20 senior mode: civics drawn ONLY from the 20 designated (asterisked)
+  // questions, questions shown in Vietnamese too (the real 65/20 test may be
+  // taken in your own language), and the English reading/writing tests are
+  // skipped (65/20 applicants are exempt from the English requirement).
+  function renderMock() {
+    app.appendChild(topbar());
+    app.appendChild(backRow());
+    app.appendChild(el('h2', {}, ['Phỏng Vấn Thử (Mock Interview)']));
+    app.appendChild(el('p', { style: 'color:var(--text-dim);margin-bottom:14px;' }, [
+      'Mô phỏng buổi phỏng vấn quốc tịch thật, đúng thứ tự: chào hỏi/tuyên thệ → câu hỏi N-400 → 10 câu công dân (đúng 6 là đậu) → đọc → viết.'
+    ]));
+    var grid = el('div', { class: 'deck-grid' });
+    grid.appendChild(el('button', { class: 'deck-btn', onclick: function () { runMock(false); } }, [
+      el('div', { class: 'emoji' }, ['🇺🇸']),
+      el('div', { style: 'flex:1;' }, [
+        el('div', { class: 'title' }, ['Tiêu Chuẩn (Standard)']),
+        el('div', { class: 'subtitle' }, ['Đủ 100 câu công dân · có phần đọc và viết tiếng Anh'])
+      ])
+    ]));
+    grid.appendChild(el('button', { class: 'deck-btn', onclick: function () { runMock(true); } }, [
+      el('div', { class: 'emoji' }, ['👵']),
+      el('div', { style: 'flex:1;' }, [
+        el('div', { class: 'title' }, ['65/20 — Cao Niên']),
+        el('div', { class: 'subtitle' }, ['Từ 65 tuổi + 20 năm thẻ xanh: chỉ 20 câu có dấu (*), được thi bằng tiếng Việt, miễn phần đọc/viết tiếng Anh'])
+      ])
+    ]));
+    app.appendChild(grid);
+    app.appendChild(el('div', { class: 'card', style: 'margin-top:14px;' }, [
+      el('h2', { style: 'font-size:1rem;' }, ['65/20 là gì?']),
+      el('p', { style: 'color:var(--text-dim);font-size:0.92rem;' }, [
+        'Nếu bạn từ 65 tuổi trở lên và đã là thường trú nhân (thẻ xanh) từ 20 năm trở lên, USCIS chỉ hỏi trong 20 câu công dân được đánh dấu (*), bạn được trả lời bằng tiếng Việt (có thông dịch viên), và được miễn thi đọc/viết tiếng Anh.'
+      ])
+    ]));
+  }
+
+  function runMock(senior) {
+    var yesno = state.n400.interview.filter(function (it) { return it.type === 'yesno'; });
+    var civicsPool = senior
+      ? state.civics.questions.filter(function (q) { return SENIOR_65_20_IDS.indexOf(q.id) !== -1; })
+      : state.civics.questions;
+
+    var session = {
+      senior: senior,
+      phase: 'intro',
+      n400: { items: shuffle(yesno).slice(0, 6), i: 0, correct: 0 },
+      civics: { items: shuffle(civicsPool).slice(0, 10), i: 0, correct: 0 },
+      reading: { items: shuffle(state.readwrite.reading).slice(0, 3), i: 0, passed: null },
+      writing: { items: shuffle(state.readwrite.writing).slice(0, 3), i: 0, passed: null }
+    };
+
+    var revealed = false;
+    var lastFeedback = null;
+    var listening = false;
+    var typedDraft = '';
+
+    function resetCardState() { revealed = false; lastFeedback = null; listening = false; typedDraft = ''; }
+
+    function nextPhase() {
+      resetCardState();
+      if (session.phase === 'intro') session.phase = 'n400';
+      else if (session.phase === 'n400') session.phase = 'civics';
+      else if (session.phase === 'civics') session.phase = senior ? 'results' : 'reading';
+      else if (session.phase === 'reading') session.phase = 'writing';
+      else session.phase = 'results';
+      draw();
+    }
+
+    function officerCard(children) {
+      return el('div', { class: 'card flashcard' }, children);
+    }
+
+    function header(labelVi) {
+      var phases = senior ? ['Chào hỏi', 'N-400', 'Công dân', 'Kết quả'] : ['Chào hỏi', 'N-400', 'Công dân', 'Đọc', 'Viết', 'Kết quả'];
+      var keys = senior ? ['intro', 'n400', 'civics', 'results'] : ['intro', 'n400', 'civics', 'reading', 'writing', 'results'];
+      var cur = keys.indexOf(session.phase);
+      var wrap = el('div', { class: 'quiz-header' }, [
+        el('div', { class: 'quiz-progress-track' }, [
+          el('div', { class: 'quiz-progress-fill', style: 'width:' + Math.round(100 * cur / (keys.length - 1)) + '%;' })
+        ]),
+        el('div', { class: 'quiz-count' }, [labelVi])
+      ]);
+      return wrap;
+    }
+
+    function speakBtn(text, label) {
+      return el('button', { class: 'btn btn-outline', onclick: function () { speak(text); } }, [label || '🔊 Nghe (Listen)']);
+    }
+
+    function selfGradeRow(onGrade) {
+      return el('div', { class: 'grade-row' }, [
+        el('button', { class: 'btn btn-outline', onclick: function () { onGrade(false); } }, ['❌ Trả lời sai']),
+        el('button', { class: 'btn btn-primary', onclick: function () { onGrade(true); } }, ['✅ Trả lời đúng'])
+      ]);
+    }
+
+    function micRow(acceptedList) {
+      if (!micAvailable() || !acceptedList) return null;
+      return el('button', {
+        class: 'btn btn-secondary mic-btn' + (listening ? ' listening' : ''),
+        onclick: function () {
+          if (listening) return;
+          listening = true;
+          draw();
+          listenOnce(function (transcript) {
+            listening = false;
+            var result = gradeTranscript(transcript, acceptedList);
+            lastFeedback = { verdict: result.verdict, transcript: transcript, best: result.best };
+            revealed = true;
+            draw();
+          }, function () {
+            listening = false;
+            lastFeedback = { verdict: 'wrong', transcript: '(khong nghe ro / not recognized)', best: '' };
+            revealed = true;
+            draw();
+          });
+        }
+      }, [listening ? '🎤 Đang nghe...' : '🎤 Nói câu trả lời']);
+    }
+
+    function feedbackEl() {
+      if (!lastFeedback) return null;
+      var v = lastFeedback.verdict;
+      var cls = v === 'correct' ? 'correct' : (v === 'partial' ? 'partial' : 'wrong');
+      var txt = v === 'correct' ? '✅ Chính xác!' : (v === 'partial' ? '👍 Gần đúng.' : '❌ Chưa đúng.');
+      return el('div', { class: 'feedback ' + cls }, [
+        txt, el('span', { class: 'transcript' }, ['Bạn: "' + lastFeedback.transcript + '"'])
+      ]);
+    }
+
+    function draw() {
+      app.innerHTML = '';
+      app.appendChild(topbar());
+      app.appendChild(el('div', { class: 'back-row' }, [
+        el('button', { class: 'btn btn-ghost', onclick: function () { navigate('#/mock'); render(); } }, ['← Thoát phỏng vấn thử'])
+      ]));
+
+      if (session.phase === 'intro') return drawIntro();
+      if (session.phase === 'n400') return drawN400();
+      if (session.phase === 'civics') return drawCivics();
+      if (session.phase === 'reading') return drawReadWrite('reading');
+      if (session.phase === 'writing') return drawReadWrite('writing');
+      return drawResults();
+    }
+
+    function drawIntro() {
+      app.appendChild(header('Chào hỏi & tuyên thệ'));
+      var oath = 'Please stand and raise your right hand. Do you promise to tell the truth, the whole truth, and nothing but the truth?';
+      app.appendChild(officerCard([
+        el('div', { class: 'topic-tag' }, ['Viên chức USCIS nói:']),
+        el('div', { class: 'qtext' }, [oath]),
+        el('div', { class: 'qtext-vi' }, ['Mời đứng dậy và giơ tay phải. Ông/Bà có hứa nói sự thật, toàn bộ sự thật, và chỉ sự thật không?']),
+        el('div', { class: 'hint-vi' }, ['Trả lời: "Yes, I do." — rồi ngồi xuống khi viên chức mời ngồi.' + (senior ? ' (Chế độ 65/20: bạn có thể trả lời qua thông dịch viên.)' : '')])
+      ]));
+      var controls = el('div', { class: 'controls-row' }, [speakBtn(oath)]);
+      app.appendChild(controls);
+      app.appendChild(el('button', { class: 'btn btn-primary btn-block', onclick: nextPhase }, ['"Yes, I do." — Bắt đầu ➜']));
+    }
+
+    function drawN400() {
+      var st = session.n400;
+      if (st.i >= st.items.length) return nextPhase();
+      var item = st.items[st.i];
+      app.appendChild(header('Câu hỏi N-400 · ' + (st.i + 1) + ' / ' + st.items.length));
+      var kids = [
+        el('div', { class: 'topic-tag' }, ['Viên chức hỏi (N-400):']),
+        el('div', { class: 'qtext' }, [item.q])
+      ];
+      if (state.lang === 'vi' && item.q_vi) kids.push(el('div', { class: 'qtext-vi' }, [item.q_vi]));
+      app.appendChild(officerCard(kids));
+      var accepted = [item.a, item.a + ', officer', item.a + ' officer'];
+      var controls = el('div', { class: 'controls-row' }, [speakBtn(item.q)]);
+      var mic = micRow(accepted);
+      if (mic) controls.appendChild(mic);
+      app.appendChild(controls);
+      if (!revealed) {
+        app.appendChild(el('button', { class: 'btn btn-outline btn-block', onclick: function () { revealed = true; draw(); } }, ['Xem đáp án (Show answer)']));
+      } else {
+        app.appendChild(el('div', { class: 'answer-box' }, [
+          el('div', { class: 'ans-en' }, [item.a]),
+          state.lang === 'vi' && item.hint_vi ? el('div', { class: 'ans-vi' }, [item.hint_vi]) : null
+        ]));
+        var fb = feedbackEl();
+        if (fb) app.appendChild(fb);
+        app.appendChild(selfGradeRow(function (ok) {
+          if (ok) st.correct++;
+          Progress.recordAnswer(interviewCardId(item), ok);
+          st.i++;
+          resetCardState();
+          draw();
+        }));
+      }
+    }
+
+    function drawCivics() {
+      var st = session.civics;
+      var done = st.correct >= 6 || st.i >= st.items.length;
+      if (done) return nextPhase();
+      var q = st.items[st.i];
+      var vi = civicsViById(q.id);
+      app.appendChild(header('Công dân · câu ' + (st.i + 1) + ' / tối đa ' + st.items.length + ' · đúng ' + st.correct + '/6' + (senior ? ' · 20 câu (*)' : '')));
+      var kids = [
+        el('div', { class: 'topic-tag' }, [senior ? 'Câu hỏi công dân (bộ 20 câu 65/20):' : 'Câu hỏi công dân:']),
+        el('div', { class: 'qtext' }, [q.q])
+      ];
+      if ((senior || state.lang === 'vi') && vi && vi.q_vi) kids.push(el('div', { class: 'qtext-vi' }, [vi.q_vi]));
+      if (senior) kids.push(el('div', { class: 'hint-vi' }, ['Chế độ 65/20: bạn được trả lời bằng tiếng Việt trong kỳ thi thật.']));
+      app.appendChild(officerCard(kids));
+      var controls = el('div', { class: 'controls-row' }, [speakBtn(q.q)]);
+      var mic = micRow(q.a);
+      if (mic) controls.appendChild(mic);
+      app.appendChild(controls);
+      if (!revealed) {
+        app.appendChild(el('button', { class: 'btn btn-outline btn-block', onclick: function () { revealed = true; draw(); } }, ['Xem đáp án (Show answer)']));
+      } else {
+        app.appendChild(el('div', { class: 'answer-box' }, [
+          el('div', { class: 'ans-en' }, [q.a.join('  ·  ')]),
+          (senior || state.lang === 'vi') && vi && vi.a_vi ? el('div', { class: 'ans-vi' }, [vi.a_vi]) : null
+        ]));
+        var fb = feedbackEl();
+        if (fb) app.appendChild(fb);
+        app.appendChild(selfGradeRow(function (ok) {
+          if (ok) st.correct++;
+          Progress.recordAnswer(civicsCardId(q), ok);
+          st.i++;
+          resetCardState();
+          draw();
+        }));
+      }
+    }
+
+    function drawReadWrite(which) {
+      var st = session[which];
+      if (st.passed !== null || st.i >= st.items.length) {
+        if (st.passed === null) st.passed = false; // used all 3 tries
+        return nextPhase();
+      }
+      var item = st.items[st.i];
+      var isReading = which === 'reading';
+      app.appendChild(header((isReading ? 'Đọc' : 'Viết') + ' · lần thử ' + (st.i + 1) + ' / 3'));
+
+      if (isReading) {
+        app.appendChild(officerCard([
+          el('div', { class: 'topic-tag' }, ['Viên chức đưa câu này — hãy ĐỌC TO:']),
+          el('div', { class: 'qtext' }, [item.sentence]),
+          state.lang === 'vi' ? el('div', { class: 'hint-vi' }, ['Nghĩa: ' + item.vi]) : null
+        ]));
+        var controls = el('div', { class: 'controls-row' }, [speakBtn(item.sentence, '🔊 Nghe mẫu')]);
+        var mic = micRow([item.sentence]);
+        if (mic) controls.appendChild(mic);
+        app.appendChild(controls);
+        var fb = feedbackEl();
+        if (fb) app.appendChild(fb);
+        app.appendChild(el('div', { class: 'grade-row' }, [
+          el('button', {
+            class: 'btn btn-outline', onclick: function () {
+              Progress.recordAnswer(readingCardId(item), false);
+              st.i++; resetCardState(); draw();
+            }
+          }, ['❌ Chưa được — thử câu khác']),
+          el('button', {
+            class: 'btn btn-primary', onclick: function () {
+              Progress.recordAnswer(readingCardId(item), true);
+              st.passed = true; nextPhase();
+            }
+          }, ['✅ Đọc được — đậu phần này'])
+        ]));
+      } else {
+        app.appendChild(officerCard([
+          el('div', { class: 'topic-tag' }, ['Viên chức ĐỌC một câu — hãy VIẾT lại:']),
+          el('div', { class: 'qtext' }, [revealed ? item.sentence : '✍️ Bấm 🔊 nghe câu, rồi viết vào ô dưới.']),
+          revealed && state.lang === 'vi' ? el('div', { class: 'hint-vi' }, ['Nghĩa: ' + item.vi]) : null
+        ]));
+        app.appendChild(el('div', { class: 'controls-row' }, [speakBtn(item.sentence, '🔊 Nghe câu (đọc lại được)')]));
+        if (!revealed) {
+          var input = el('textarea', {
+            class: 'write-input', rows: '2', autocapitalize: 'sentences', autocomplete: 'off', spellcheck: 'false',
+            placeholder: 'Viết câu bạn nghe được... ',
+            oninput: function (e) { typedDraft = e.target.value; }
+          });
+          input.value = typedDraft;
+          app.appendChild(input);
+          app.appendChild(el('button', {
+            class: 'btn btn-primary btn-block', onclick: function () {
+              var result = gradeWritten(typedDraft || '', [item.sentence].concat(item.alt || []));
+              lastFeedback = { verdict: result.verdict, transcript: typedDraft || '(chưa viết gì)', best: result.best };
+              revealed = true;
+              var ok = result.verdict === 'correct';
+              Progress.recordAnswer(writingCardId(item), ok);
+              draw();
+            }
+          }, ['Kiểm tra (Check)']));
+        } else {
+          var fb2 = feedbackEl();
+          if (fb2) app.appendChild(fb2);
+          if (lastFeedback && lastFeedback.verdict === 'correct') {
+            app.appendChild(el('button', { class: 'btn btn-primary btn-block', onclick: function () { st.passed = true; nextPhase(); } }, ['✅ Đậu phần viết ➜']));
+          } else {
+            app.appendChild(el('button', {
+              class: 'btn btn-outline btn-block', onclick: function () { st.i++; resetCardState(); draw(); }
+            }, ['Thử câu khác ➜']));
+          }
+        }
+      }
+    }
+
+    function drawResults() {
+      var civicsPass = session.civics.correct >= 6;
+      var n400Note = session.n400.correct + '/' + session.n400.items.length;
+      var rows = [
+        ['🎙️ Câu hỏi N-400', n400Note, session.n400.correct >= 5],
+        ['🏛️ Công dân' + (senior ? ' (20 câu *)' : ''), session.civics.correct + '/6 cần đúng', civicsPass]
+      ];
+      if (!senior) {
+        rows.push(['📖 Đọc', session.reading.passed ? 'Đậu' : 'Chưa đậu', !!session.reading.passed]);
+        rows.push(['✍️ Viết', session.writing.passed ? 'Đậu' : 'Chưa đậu', !!session.writing.passed]);
+      }
+      var allPass = rows.every(function (r) { return r[2]; });
+      app.appendChild(header('Kết quả'));
+      app.appendChild(el('div', { class: 'deck-complete' }, [
+        el('div', { class: 'big-emoji' }, [allPass ? '🎉' : '💪']),
+        el('h2', {}, [allPass ? 'Chúc mừng! Bạn đã đậu phỏng vấn thử!' : 'Gần rồi! Ôn thêm chút nữa nhé.'])
+      ]));
+      var card = el('div', { class: 'card' });
+      rows.forEach(function (r) {
+        card.appendChild(el('div', { class: 'mock-result-row' }, [
+          el('div', { style: 'flex:1;' }, [r[0]]),
+          el('div', { class: 'mock-result-note' }, [r[1]]),
+          el('div', {}, [r[2] ? '✅' : '❌'])
+        ]));
+      });
+      if (senior) {
+        card.appendChild(el('div', { class: 'hint-vi', style: 'margin-top:10px;' }, [
+          'Chế độ 65/20: được miễn phần đọc và viết tiếng Anh, nên không tính hai phần đó.'
+        ]));
+      }
+      app.appendChild(card);
+      app.appendChild(el('div', { class: 'grade-row', style: 'margin-top:14px;' }, [
+        el('button', { class: 'btn btn-outline', onclick: function () { runMock(senior); } }, ['🔁 Thi thử lại']),
+        el('button', { class: 'btn btn-primary', onclick: function () { navigate('#/'); } }, ['Về Trang Chính'])
+      ]));
     }
 
     draw();

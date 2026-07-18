@@ -298,3 +298,20 @@ accent" — they still comfortably clear the 4.5:1 floor with margin.
 .box-seg.seg-learn{background:var(--gold);}
 .box-seg.seg-good{background:var(--accent2);}
 .box-seg.seg-master{background:var(--good);}
+
+/* -------- writing dictation input + mock interview -------- */
+.write-input{
+  width:100%; box-sizing:border-box; margin:10px 0;
+  padding:12px 14px; font:inherit; font-size:1.05rem;
+  color:var(--text); background:var(--card); border:2px solid var(--border);
+  border-radius:12px; resize:vertical; min-height:64px;
+}
+.write-input:focus{outline:none; border-color:var(--accent2);}
+.mock-btn .title{color:var(--accent);}
+.mock-result-row{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 2px; border-bottom:1px solid var(--border);
+  font-weight:700;
+}
+.mock-result-row:last-of-type{border-bottom:none;}
+.mock-result-note{color:var(--text-dim); font-size:.9rem; font-weight:600;}
